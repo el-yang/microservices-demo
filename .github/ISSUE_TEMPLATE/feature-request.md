@@ -1,14 +1,14 @@
 ---
-name: Feature request
-about: Suggest an idea for this project
+name: 功能需求
+about: 为这个项目提出一个想法或建议
 title: ''
 labels: ''
 assignees: ''
 
 ---
 
-### Describe request or inquiry 
-<!-- Add any other context about the problem or helpful links here! -->
+### 描述需求或咨询
+<!-- 在此添加关于该问题的任何其他背景信息或有帮助的链接！ -->
 
-### What purpose/environment will this feature serve? 
-<!-- Add reasoning -->
+### 这个功能将服务于什么目的/环境？
+<!-- 补充理由 -->

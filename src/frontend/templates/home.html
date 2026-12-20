@@ -24,15 +24,15 @@
 </div>
 <main role="main" class="home">
 
-  <!-- The image at the top of the home page, displayed on smaller screens. -->
+  <!-- 首页顶部图片，在较小屏幕上显示。 -->
   <div class="home-mobile-hero-banner d-lg-none"></div>
 
   <div class="container-fluid">
     <div class="row">
 
-      <!-- The image on the left of the home page, displayed on larger screens. -->
+      <!-- 首页左侧图片，在较大屏幕上显示。 -->
       <!--<div class="col-4 d-none d-lg-block home-desktop-left-image"></div>-->
-      <!-- @TODO: removed temporarily. When uncommenting, also replace below div with this -->
+      <!-- @TODO: 已暂时移除。取消注释时，请同时用下面的 div 替换下方的 div -->
       <!--<div class="col-12 col-lg-8">-->
 
       <div class="col-12 col-lg-12 px-10-percent">
@@ -40,7 +40,7 @@
         <div class="row hot-products-row px-xl-6">
 
           <div class="col-12">
-            <h3>Hot Products</h3>
+            <h3>热门商品</h3>
           </div>
 
           {{ range $.products }}
@@ -58,7 +58,7 @@
 
         </div>
 
-        <!-- Footer for larger screens. -->
+        <!-- 较大屏幕上的页脚。 -->
         <div class="row d-none d-lg-block home-desktop-footer-row">
           <div class="col-12 p-0">
             {{ template "footer" . }}
@@ -72,7 +72,7 @@
 
 </main>
 
-<!-- Footer for smaller screens. -->
+<!-- 较小屏幕上的页脚。 -->
 <div class="d-lg-none">
   {{ template "footer" . }}
 </div>

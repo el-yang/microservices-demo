@@ -1,39 +1,40 @@
-## Product Requirements
+## 产品需求
 
-This document contains a list of requirements that every change made to this repository should meet.
-Every change must:
-1. Preserve the golden user journey taken by Kubernetes beginners.
-1. Preserve the simplicity of demos.
-1. Preserve the simplicity of the GKE quickstart.
+本文档列出了对本仓库所做的每一项修改都必须满足的需求。
+每一项修改都必须：
 
-These requirements are about the default deployment (default configuration) of Online Boutique.
-Changes that will violate any of these rules should not be built into the default configuration of Online Boutique.
-Such changes should be opt-in only — ideally, as a [Kustomize Component](https://github.com/GoogleCloudPlatform/microservices-demo/tree/main/kustomize) if they align with the [purpose of Online Boutique](/docs/purpose.md).
+1. 保留 Kubernetes 初学者所走的“黄金用户旅程”。
+1. 保留演示的简洁性。
+1. 保留 GKE 快速开始的简洁性。
 
-### 1. Preserve the golden user journey taken by Kubernetes beginners
+这些需求针对的是 Online Boutique 的默认部署（默认配置）。
+任何违反上述规则的修改都不应进入 Online Boutique 的默认配置。
+此类修改只能以“可选启用（opt-in）”的方式提供——理想情况下，如果它们符合 [Online Boutique 的宗旨](/docs/purpose.md)，应当以 [Kustomize 组件](https://github.com/GoogleCloudPlatform/microservices-demo/tree/main/kustomize/components) 的形式提供。
 
-The following statement about Online Boutique should always be true:
+### 1. 保留 Kubernetes 初学者所走的“黄金用户旅程”
 
-> A user outside of Google can deploy Online Boutique's default configuration on a [_kind_ Kubernetes cluster](https://kind.sigs.k8s.io/).
+关于 Online Boutique 的以下说法必须始终成立：
 
-This statement describes the golden user journey that we expect new Kubernetes users to take while onboarding to Online Boutique.
+> Google 之外的任何人，都能在一个 [_kind_ Kubernetes 集群](https://kind.sigs.k8s.io/)上部署 Online Boutique 的默认配置。
 
-Being able to run Online Boutique on a _kind_ cluster ensures that Online Boutique is free and cloud-agnostic. This is aligned with [Google's mission](https://about.google/) of making information universally accessible and useful. To be specific, Online Boutique should be useful and accessible to developers that are new to Kubernetes.
+这一说法描述了我们期望新接触 Kubernetes 的用户在入门 Online Boutique 时所经历的“黄金用户旅程”。
 
-### 2. Preserve the simplicity of demos
+能够在 _kind_ 集群上运行 Online Boutique，意味着 Online Boutique 是免费且与云厂商无关的。这与 [Google 的使命](https://about.google/)——让信息普遍可获取并发挥价值——是一致的。具体来说，Online Boutique 应当对刚接触 Kubernetes 的开发者同样有用且易于使用。
 
-New changes should not complicate the primary user journey showcased in live demos and tutorials.
+### 2. 保留演示的简洁性
 
-Today, the primary user journey is as follows:
-1. Visit Online Boutique on a web browser.
-2. Select an item from the homepage and add the item to the cart.
-3. The checkout form is pre-populated with placeholder data (e.g. the shipping address).
-4. The user checks out and completes the order.
+新的改动不应让现场演示和教程中展示的主要用户流程变得复杂。
 
-### 3. Preserve the simplicity of the GKE quickstart
+目前，主要用户流程如下：
+1. 在浏览器中访问 Online Boutique。
+2. 从首页选择一件商品并加入购物车。
+3. 结算表单已预先填入占位数据（例如收货地址）。
+4. 用户结算并完成订单。
 
-New changes should not add additional complexity in the [main Online Boutique quickstart](https://github.com/GoogleCloudPlatform/microservices-demo#quickstart-gke).
+### 3. 保留 GKE 快速开始的简洁性
 
-In particular, new changes should not add extra required steps or additional required tools in that quickstart.
+新的改动不应给 [Online Boutique 主快速开始文档](https://github.com/GoogleCloudPlatform/microservices-demo#quickstart-gke) 增加额外的复杂度。
 
-Ideally, extensions to Online Boutique's default functionality (such as a new microservice or a new cloud service integration) should be added as a [Kustomize Component](https://github.com/GoogleCloudPlatform/microservices-demo/tree/main/kustomize/components) which users can optionally opt into.
+特别是，新的改动不应在该快速开始流程中增加额外的必需步骤或额外的必需工具。
+
+理想情况下，对 Online Boutique 默认功能的扩展（例如新增一个微服务或集成一项新的云服务）应当以 [Kustomize 组件](https://github.com/GoogleCloudPlatform/microservices-demo/tree/main/kustomize/components) 的形式添加，由用户自行选择是否启用。

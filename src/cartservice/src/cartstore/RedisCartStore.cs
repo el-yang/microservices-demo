@@ -86,7 +86,7 @@ namespace cartservice.cartstore
 
             try
             {
-                // Access the cart from the cache
+                // 从缓存中读取购物车
                 var value = await _cache.GetAsync(userId);
 
                 if (value != null)
@@ -94,7 +94,7 @@ namespace cartservice.cartstore
                     return Hipstershop.Cart.Parser.ParseFrom(value);
                 }
 
-                // We decided to return empty cart in cases when user wasn't in the cache before
+                // 当用户此前不在缓存中时，我们选择返回一个空购物车
                 return new Hipstershop.Cart();
             }
             catch (Exception ex)

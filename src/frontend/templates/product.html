@@ -37,18 +37,18 @@
 
           {{ if $.packagingInfo }}
           <div class="product-packaging">
-            <h3>Packaging</h3>
+            <h3>包装信息</h3>
             <span>
-              Weight: {{ if $.packagingInfo.Weight }}{{ $.packagingInfo.Weight }}lb{{ else }}n/a{{ end }}
+              重量：{{ if $.packagingInfo.Weight }}{{ $.packagingInfo.Weight }}lb{{ else }}暂无{{ end }}
             </span>
             <span>
-              Width: {{ if $.packagingInfo.Width }}{{ $.packagingInfo.Width }}cm{{ else }}n/a{{ end }}
+              宽度：{{ if $.packagingInfo.Width }}{{ $.packagingInfo.Width }}cm{{ else }}暂无{{ end }}
             </span>
             <span>
-              Height: {{ if $.packagingInfo.Height }}{{ $.packagingInfo.Height }}cm{{ else }}n/a{{ end }}
+              高度：{{ if $.packagingInfo.Height }}{{ $.packagingInfo.Height }}cm{{ else }}暂无{{ end }}
             </span>
             <span>
-              Depth: {{ if $.packagingInfo.Depth }}{{ $.packagingInfo.Depth }}cm{{ else }}n/a{{ end }}
+              深度：{{ if $.packagingInfo.Depth }}{{ $.packagingInfo.Depth }}cm{{ else }}暂无{{ end }}
             </span>
           </div>
           {{ end }}
@@ -66,7 +66,7 @@
               </select>
               <img src="{{ $.baseUrl }}/static/icons/Hipster_DownArrow.svg" alt="">
             </div>
-            <button type="submit" class="cymbal-button-primary">Add To Cart</button>
+            <button type="submit" class="cymbal-button-primary">加入购物车</button>
           </form>
         </div>
       </div>

@@ -1,43 +1,40 @@
-# Contributor Code of Conduct
+# 贡献者行为准则
 
-As contributors and maintainers of this project,
-and in the interest of fostering an open and welcoming community,
-we pledge to respect all people who contribute through reporting issues,
-posting feature requests, updating documentation,
-submitting pull requests or patches, and other activities.
+作为本项目的贡献者和维护者，
+为了营造一个开放、友善的社区，
+我们承诺尊重所有通过报告问题、
+提出功能需求、更新文档、
+提交拉取请求或补丁等方式参与贡献的人。
 
-We are committed to making participation in this project
-a harassment-free experience for everyone,
-regardless of level of experience, gender, gender identity and expression,
-sexual orientation, disability, personal appearance,
-body size, race, ethnicity, age, religion, or nationality.
+我们致力于让每个人参与本项目时
+都能获得不受骚扰的体验，
+不论其经验水平、性别、性别认同与表达、
+性取向、身体残障、外貌、
+体型、种族、族裔、年龄、宗教信仰或国籍如何。
 
-Examples of unacceptable behavior by participants include:
+不可接受的参与者行为包括：
 
-* The use of sexualized language or imagery
-* Personal attacks
-* Trolling or insulting/derogatory comments
-* Public or private harassment
-* Publishing other's private information,
-such as physical or electronic
-addresses, without explicit permission
-* Other unethical or unprofessional conduct.
+* 使用带有性暗示的语言或图像
+* 人身攻击
+* 恶意挑衅或侮辱性/贬低性评论
+* 公开或私下骚扰
+* 未经明确许可发布他人的私人信息，
+例如实际地址或电子地址
+* 其他不道德或不专业的行为。
 
-Project maintainers have the right and responsibility to remove, edit, or reject
-comments, commits, code, wiki edits, issues, and other contributions
-that are not aligned to this Code of Conduct.
-By adopting this Code of Conduct,
-project maintainers commit themselves to fairly and consistently
-applying these principles to every aspect of managing this project.
-Project maintainers who do not follow or enforce the Code of Conduct
-may be permanently removed from the project team.
+项目维护者有权也有责任删除、编辑或拒绝
+不符合本行为准则的评论、提交、代码、Wiki 编辑、Issue 及其他贡献。
+通过采用本行为准则，
+项目维护者承诺在管理本项目的各个方面时
+公平、一致地执行这些原则。
+未能遵守或执行本行为准则的项目维护者
+可能会被永久移出项目团队。
 
-This code of conduct applies both within project spaces and in public spaces
-when an individual is representing the project or its community.
+本行为准则既适用于项目空间内，也适用于个人代表项目或社区
+出现在公共空间的场合。
 
-Instances of abusive, harassing, or otherwise unacceptable behavior
-may be reported by opening an issue
-or contacting one or more of the project maintainers.
+对于滥用、骚扰或其他不可接受的行为，
+可以通过提交 Issue 或联系一位或多位项目维护者进行举报。
 
-This Code of Conduct is adapted from the [Contributor Covenant](http://contributor-covenant.org), version 1.2.0,
-available at [http://contributor-covenant.org/version/1/2/0/](http://contributor-covenant.org/version/1/2/0/)
+本行为准则改编自 [Contributor Covenant](http://contributor-covenant.org) 1.2.0 版，
+原文见 [http://contributor-covenant.org/version/1/2/0/](http://contributor-covenant.org/version/1/2/0/)。

@@ -93,7 +93,7 @@ func (fe *frontendServer) getShippingQuote(ctx context.Context, items []*pb.Cart
 		return nil, err
 	}
 	localized, err := fe.convertCurrency(ctx, quote.GetCostUsd(), currency)
-	return localized, errors.Wrap(err, "failed to convert currency for shipping cost")
+	return localized, errors.Wrap(err, "运费货币换算失败")
 }
 
 func (fe *frontendServer) getRecommendations(ctx context.Context, userID string, productIDs []string) ([]*pb.Product, error) {
@@ -106,12 +106,12 @@ func (fe *frontendServer) getRecommendations(ctx context.Context, userID string,
 	for i, v := range resp.GetProductIds() {
 		p, err := fe.getProduct(ctx, v)
 		if err != nil {
-			return nil, errors.Wrapf(err, "failed to get recommended product info (#%s)", v)
+			return nil, errors.Wrapf(err, "获取推荐商品信息失败（#%s）", v)
 		}
 		out[i] = p
 	}
 	if len(out) > 4 {
-		out = out[:4] // take only first four to fit the UI
+		out = out[:4] // 只取前四个以适配界面
 	}
 	return out, err
 }
@@ -123,5 +123,5 @@ func (fe *frontendServer) getAd(ctx context.Context, ctxKeys []string) ([]*pb.Ad
 	resp, err := pb.NewAdServiceClient(fe.adSvcConn).GetAds(ctx, &pb.AdRequest{
 		ContextKeys: ctxKeys,
 	})
-	return resp.GetAds(), errors.Wrap(err, "failed to get ads")
+	return resp.GetAds(), errors.Wrap(err, "获取广告失败")
 }

@@ -21,9 +21,9 @@ RUN dotnet build "./cartservice.csproj" -c Debug -o /out
 FROM build AS publish
 RUN dotnet publish cartservice.csproj -c Debug -o /out
 
-# Building final image used in running container
+# 构建最终用于运行容器的镜像
 FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:db6fcdd710c211641d62440426fc18c60a374901a3d50a9861efb033d09dfd5c AS final
-# Installing procps on the container to enable debugging of .NET Core
+# 在容器中安装 procps 以支持调试 .NET Core
 RUN apt-get update \
     && apt-get install -y unzip procps wget
 WORKDIR /app

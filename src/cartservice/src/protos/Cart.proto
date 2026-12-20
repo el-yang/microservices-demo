@@ -16,7 +16,7 @@ syntax = "proto3";
 
 package hipstershop;
 
-// -----------------Cart service-----------------
+// -----------------购物车服务（Cart）-----------------
 
 service CartService {
     rpc AddItem(AddItemRequest) returns (Empty) {}

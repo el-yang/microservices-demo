@@ -14,10 +14,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# This script creates a new release by:
-# - 1. building/pushing images
-# - 2. injecting tags into YAML manifests
-# - 3. creating and pushing a release branch (tag is created on main after PR merge).
+# 本脚本通过以下步骤创建一个新发布版本：
+# - 1. 构建并推送镜像
+# - 2. 将标签注入 YAML 清单
+# - 3. 创建并推送发布分支（标签会在 PR 合并后于 main 分支上创建）。
 
 set -euo pipefail
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
@@ -35,26 +35,26 @@ if [[ "$TAG" != v* ]]; then
     fail "\$TAG must start with 'v', e.g. v0.1.0 (got: $TAG)"
 fi
 
-# ensure there are no uncommitted changes
+# 确保没有未提交的改动
 if [[ $(git status -s | wc -l) -gt 0 ]]; then
     echo "error: can't have uncommitted changes"
     exit 1
 fi
 
-# make sure local source is up to date
+# 确保本地源码是最新的
 git checkout main
 git pull
 
-# build and push images
+# 构建并推送镜像
 "${SCRIPT_DIR}"/make-docker-images.sh
 
-# update yaml
+# 更新 yaml
 "${SCRIPT_DIR}"/make-release-artifacts.sh
 
-# build and push images
+# 构建并推送镜像
 "${SCRIPT_DIR}"/make-helm-chart.sh
 
-# create git release branch and push upstream (tag is created on main after the PR merges)
+# 创建 git 发布分支并推送到上游（标签会在 PR 合并后于 main 上创建）
 git checkout -b "release/${TAG}"
 git add "${REPO_ROOT}/release/"
 git add "${REPO_ROOT}/kustomize/base/"

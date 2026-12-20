@@ -65,7 +65,7 @@ public final class AdService {
         .addShutdownHook(
             new Thread(
                 () -> {
-                  // Use stderr here since the logger may have been reset by its JVM shutdown hook.
+                  // 这里使用标准错误输出，因为 logger 可能已被 JVM 关闭钩子重置。
                   System.err.println(
                       "*** shutting down gRPC ads server since JVM is shutting down");
                   AdService.this.stop();
@@ -105,7 +105,7 @@ public final class AdService {
           allAds = service.getRandomAds();
         }
         if (allAds.isEmpty()) {
-          // Serve random ads.
+          // 返回随机广告。
           allAds = service.getRandomAds();
         }
         AdResponse reply = AdResponse.newBuilder().addAllAds(allAds).build();
@@ -139,7 +139,7 @@ public final class AdService {
     return service;
   }
 
-  /** Await termination on the main thread since the grpc library uses daemon threads. */
+  /** 由于 gRPC 库使用守护线程，这里在主线程上等待服务终止。 */
   private void blockUntilShutdown() throws InterruptedException {
     if (server != null) {
       server.awaitTermination();
@@ -150,37 +150,37 @@ public final class AdService {
     Ad hairdryer =
         Ad.newBuilder()
             .setRedirectUrl("/product/2ZYFJ3GM2N")
-            .setText("Hairdryer for sale. 50% off.")
+            .setText("吹风机特卖，五折优惠。")
             .build();
     Ad tankTop =
         Ad.newBuilder()
             .setRedirectUrl("/product/66VCHSJNUP")
-            .setText("Tank top for sale. 20% off.")
+            .setText("背心特卖，八折优惠。")
             .build();
     Ad candleHolder =
         Ad.newBuilder()
             .setRedirectUrl("/product/0PUK6V6EV0")
-            .setText("Candle holder for sale. 30% off.")
+            .setText("烛台特卖，七折优惠。")
             .build();
     Ad bambooGlassJar =
         Ad.newBuilder()
             .setRedirectUrl("/product/9SIQT8TOJO")
-            .setText("Bamboo glass jar for sale. 10% off.")
+            .setText("竹盖玻璃罐特卖，九折优惠。")
             .build();
     Ad watch =
         Ad.newBuilder()
             .setRedirectUrl("/product/1YMWWN1N4O")
-            .setText("Watch for sale. Buy one, get second kit for free")
+            .setText("手表特卖，买一送一")
             .build();
     Ad mug =
         Ad.newBuilder()
             .setRedirectUrl("/product/6E92ZMYYFZ")
-            .setText("Mug for sale. Buy two, get third one for free")
+            .setText("马克杯特卖，买二送一")
             .build();
     Ad loafers =
         Ad.newBuilder()
             .setRedirectUrl("/product/L9ECAV7KIM")
-            .setText("Loafers for sale. Buy one, get second one for free")
+            .setText("乐福鞋特卖，买一送一")
             .build();
     return ImmutableListMultimap.<String, Ad>builder()
         .putAll("clothing", tankTop)
@@ -199,10 +199,10 @@ public final class AdService {
     }
     logger.info("Stats enabled, but temporarily unavailable");
 
-    long sleepTime = 10; /* seconds */
+    long sleepTime = 10; /* 秒 */
     int maxAttempts = 5;
 
-    // TODO(arbrown) Implement OpenTelemetry stats
+    // TODO(arbrown) 实现 OpenTelemetry 统计指标
 
   }
 
@@ -214,12 +214,12 @@ public final class AdService {
     logger.info("Tracing enabled but temporarily unavailable");
     logger.info("See https://github.com/GoogleCloudPlatform/microservices-demo/issues/422 for more info.");
 
-    // TODO(arbrown) Implement OpenTelemetry tracing
+    // TODO(arbrown) 实现 OpenTelemetry 链路追踪
     
     logger.info("Tracing enabled - Stackdriver exporter initialized.");
   }
 
-  /** Main launches the server from the command line. */
+  /** main 方法从命令行启动服务器。 */
   public static void main(String[] args) throws IOException, InterruptedException {
 
     new Thread(
@@ -229,7 +229,7 @@ public final class AdService {
             })
         .start();
 
-    // Start the RPC server. You shouldn't see any output from gRPC before this.
+    // 启动 RPC 服务器。在此之前你不应看到任何 gRPC 的输出。
     logger.info("AdService starting.");
     final AdService service = AdService.getInstance();
     service.start();

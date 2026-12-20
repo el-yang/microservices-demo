@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Definition of local variables
+# 局部变量定义
 locals {
   base_apis = [
     "container.googleapis.com",
@@ -24,7 +24,7 @@ locals {
   cluster_name     = google_container_cluster.my_cluster.name
 }
 
-# Enable Google Cloud APIs
+# 启用 Google Cloud API
 module "enable_google_apis" {
   source  = "terraform-google-modules/project-factory/google//modules/project_services"
   version = "~> 18.0"
@@ -32,25 +32,25 @@ module "enable_google_apis" {
   project_id                  = var.gcp_project_id
   disable_services_on_destroy = false
 
-  # activate_apis is the set of base_apis and the APIs required by user-configured deployment options
+  # activate_apis 是基础 API 集合（base_apis）与用户所选部署选项所需 API 的并集
   activate_apis = concat(local.base_apis, var.memorystore ? local.memorystore_apis : [])
 }
 
-# Create GKE cluster
+# 创建 GKE 集群
 resource "google_container_cluster" "my_cluster" {
 
   name     = var.name
   location = var.region
 
-  # Enable autopilot for this cluster
+  # 为该集群启用 Autopilot
   enable_autopilot = true
 
-  # Set an empty ip_allocation_policy to allow autopilot cluster to spin up correctly
+  # 设置空的 ip_allocation_policy，使 Autopilot 集群能够正确启动
   ip_allocation_policy {
   }
 
-  # Avoid setting deletion_protection to false
-  # until you're ready (and certain you want) to destroy the cluster.
+  # 在你准备好（并确定要）销毁集群之前，
+  # 请不要将 deletion_protection 设为 false。
   # deletion_protection = false
 
   depends_on = [
@@ -58,7 +58,7 @@ resource "google_container_cluster" "my_cluster" {
   ]
 }
 
-# Get credentials for cluster
+# 获取集群的访问凭据
 module "gcloud" {
   source  = "terraform-google-modules/gcloud/google"
   version = "~> 4.0"
@@ -67,12 +67,12 @@ module "gcloud" {
   additional_components = ["kubectl", "beta"]
 
   create_cmd_entrypoint = "gcloud"
-  # Module does not support explicit dependency
-  # Enforce implicit dependency through use of local variable
+  # 该模块不支持显式依赖声明，
+  # 因此通过局部变量来施加隐式依赖
   create_cmd_body = "container clusters get-credentials ${local.cluster_name} --zone=${var.region} --project=${var.gcp_project_id}"
 }
 
-# Apply YAML kubernetes-manifest configurations
+# 应用 YAML 格式的 kubernetes-manifest 配置
 resource "null_resource" "apply_deployment" {
   provisioner "local-exec" {
     interpreter = ["bash", "-exc"]
@@ -84,7 +84,7 @@ resource "null_resource" "apply_deployment" {
   ]
 }
 
-# Wait condition for all Pods to be ready before finishing
+# 结束前等待所有 Pod 进入就绪状态
 resource "null_resource" "wait_conditions" {
   provisioner "local-exec" {
     interpreter = ["bash", "-exc"]

@@ -23,8 +23,8 @@ import (
 )
 
 /*
-As part of an optional Google Cloud demo, you can run an additional "packaging" microservice (HTTP server).
-This file contains code related to the frontend and the "packaging" microservice.
+作为可选的 Google Cloud 演示的一部分，你可以额外运行一个 “packaging”（包装信息）微服务（HTTP 服务器）。
+本文件包含与前端及 “packaging” 微服务交互相关的代码。
 */
 
 var (
@@ -38,7 +38,7 @@ type PackagingInfo struct {
 	Depth  float32 `json:"depth"`
 }
 
-// init() is a special function in Golang that will run when this package is imported.
+// init() 是 Go 语言中的特殊函数，会在导入本包时自动执行。
 func init() {
 	packagingServiceUrl = os.Getenv("PACKAGING_SERVICE_URL")
 }
@@ -48,7 +48,7 @@ func isPackagingServiceConfigured() bool {
 }
 
 func httpGetPackagingInfo(productId string) (*PackagingInfo, error) {
-	// Make the GET request
+	// 发起 GET 请求
 	url := packagingServiceUrl + "/" + productId
 	fmt.Println("Requesting packaging info from URL: ", url)
 	resp, err := http.Get(url)
@@ -57,18 +57,18 @@ func httpGetPackagingInfo(productId string) (*PackagingInfo, error) {
 	}
 	defer resp.Body.Close()
 
-	// Check the response status code
+	// 检查响应状态码
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("Unexpected status code: %d", resp.StatusCode)
+		return nil, fmt.Errorf("非预期的状态码：%d", resp.StatusCode)
 	}
 
-	// Read the JSON response body
+	// 读取 JSON 响应体
 	responseBody, err := ioutil.ReadAll(resp.Body)
 	if err != nil {
 		return nil, err
 	}
 
-	// Decode the JSON response into a PackagingInfo struct
+	// 将 JSON 响应解码到 PackagingInfo 结构体中
 	var packagingInfo PackagingInfo
 	err = json.Unmarshal(responseBody, &packagingInfo)
 	if err != nil {

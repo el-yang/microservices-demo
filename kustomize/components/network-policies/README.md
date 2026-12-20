@@ -1,22 +1,22 @@
-# Secure Online Boutique with Network Policies
+# 使用网络策略加固 Online Boutique
 
-You can use [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/) enforcement to control the communication between your cluster's Pods and Services.
+你可以使用 [NetworkPolicy（网络策略）](https://kubernetes.io/docs/concepts/services-networking/network-policies/)来管控集群中 Pod 与 Service 之间的通信。
 
-To use `NetworkPolicies` in Google Kubernetes Engine (GKE), you will need a GKE cluster with network policy enforcement enabled, the recommended approach is to use [GKE Dataplane V2](https://cloud.google.com/kubernetes-engine/docs/how-to/dataplane-v2).
+要在 Google Kubernetes Engine（GKE）中使用 `NetworkPolicy`，你需要一个已启用网络策略强制执行的 GKE 集群，推荐做法是使用 [GKE Dataplane V2](https://cloud.google.com/kubernetes-engine/docs/how-to/dataplane-v2)。
 
-To use `NetworkPolicies` on a local cluster such as [minikube](https://minikube.sigs.k8s.io/docs/start/), you will need to use an alternative CNI that supports `NetworkPolicies` like [Calico](https://projectcalico.docs.tigera.io/getting-started/kubernetes/minikube). To run a minikube cluster with Calico, run `minikube start --cni=calico`. By design, the minikube default CNI [Kindnet](https://github.com/aojea/kindnet) does not support it.  
+要在 [minikube](https://minikube.sigs.k8s.io/docs/start/) 等本地集群上使用 `NetworkPolicy`，你需要换用支持 `NetworkPolicy` 的 CNI 插件，例如 [Calico](https://projectcalico.docs.tigera.io/getting-started/kubernetes/minikube)。要运行带 Calico 的 minikube 集群，请执行 `minikube start --cni=calico`。按照设计，minikube 默认的 CNI [Kindnet](https://github.com/aojea/kindnet) 并不支持网络策略。
 
-## Deploy Online Boutique with `NetworkPolicies` via Kustomize
+## 通过 Kustomize 部署带有 `NetworkPolicy` 的 Online Boutique
 
-To automate the deployment of Online Boutique integrated with fine granular `NetworkPolicies` (one per `Deployment`), you can leverage the following variation with [Kustomize](../..).
+要自动化部署集成了细粒度 `NetworkPolicy`（每个 `Deployment` 一条）的 Online Boutique，可以使用下面的 [Kustomize](../..) 变体。
 
-From the `kustomize/` folder at the root level of this repository, execute this command:
+在本仓库根目录的 `kustomize/` 目录下，执行以下命令：
 
 ```bash
 kustomize edit add component components/network-policies
 ```
 
-This will update the `kustomize/kustomization.yaml` file which could be similar to:
+这会更新 `kustomize/kustomization.yaml` 文件，更新后的内容类似：
 
 ```yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -27,15 +27,15 @@ components:
 - components/network-policies
 ```
 
-You can locally render these manifests by running `kubectl kustomize .` as well as deploying them by running `kubectl apply -k .`.
+你可以运行 `kubectl kustomize .` 在本地渲染这些清单，也可以通过 `kubectl apply -k .` 进行部署。
 
-Once deployed, you can verify that the `NetworkPolicies` are successfully deployed:
+部署完成后，可以验证 `NetworkPolicy` 是否已成功部署：
 
 ```bash
 kubectl get networkpolicy
 ```
 
-The output could be similar to:
+输出类似：
 
 ```output
 NAME                    POD-SELECTOR                AGE
@@ -54,11 +54,11 @@ redis-cart              app=redis-cart              2m58s
 shippingservice         app=shippingservice         2m58s
 ```
 
-_Note: `Egress` is wide open in these `NetworkPolicies` . In our case, we do this is on purpose because there are multiple egress destinations to take into consideration like the Kubernetes DNS, Istio control plane (`istiod`), Cloud Trace API, Cloud Profiler API, etc._
+_注意：这些 `NetworkPolicy` 的 `Egress`（出站）规则是完全放开的。这是有意为之，因为需要考虑多种出站目的地，例如 Kubernetes DNS、Istio 控制平面（`istiod`）、Cloud Trace API、Cloud Profiler API 等。_
 
-## Related Resources
+## 相关资源
 
-- [GKE Dataplane V2 announcement](https://cloud.google.com/blog/products/containers-kubernetes/bringing-ebpf-and-cilium-to-google-kubernetes-engine)
-- [Kubernetes Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
-- [Kubernetes Network Policy Recipes](https://github.com/ahmetb/kubernetes-network-policy-recipes)
-- [Network policy logging](https://cloud.google.com/kubernetes-engine/docs/how-to/network-policy-logging)
+- [GKE Dataplane V2 发布公告](https://cloud.google.com/blog/products/containers-kubernetes/bringing-ebpf-and-cilium-to-google-kubernetes-engine)
+- [Kubernetes 网络策略](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+- [Kubernetes 网络策略示例集](https://github.com/ahmetb/kubernetes-network-policy-recipes)
+- [网络策略日志](https://cloud.google.com/kubernetes-engine/docs/how-to/network-policy-logging)

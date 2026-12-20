@@ -14,8 +14,8 @@ var log *logrus.Logger
 
 func init() {
 	initializeLogger()
-	// Use a goroutine to ensure loadDeploymentDetails()'s GCP API
-	// calls don't block non-GCP deployments. See issue #685.
+	// 使用 goroutine 确保 loadDeploymentDetails() 中的 GCP API 调用
+	// 不会阻塞非 GCP 环境下的部署。参见 issue #685。
 	go loadDeploymentDetails()
 }
 

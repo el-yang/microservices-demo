@@ -94,19 +94,19 @@ func main() {
 	healthpb.RegisterHealthServer(srv, healthcheck)
 	log.Infof("Shipping Service listening on port %s", port)
 
-	// Register reflection service on gRPC server.
+	// 在 gRPC 服务器上注册反射服务。
 	reflection.Register(srv)
 	if err := srv.Serve(lis); err != nil {
 		log.Fatalf("failed to serve: %v", err)
 	}
 }
 
-// server controls RPC service responses.
+// server 负责控制 RPC 服务的响应。
 type server struct {
 	pb.UnimplementedShippingServiceServer
 }
 
-// Check is for health checking.
+// Check 用于健康检查。
 func (s *server) Check(ctx context.Context, req *healthpb.HealthCheckRequest) (*healthpb.HealthCheckResponse, error) {
 	return &healthpb.HealthCheckResponse{Status: healthpb.HealthCheckResponse_SERVING}, nil
 }
@@ -115,19 +115,19 @@ func (s *server) Watch(req *healthpb.HealthCheckRequest, ws healthpb.Health_Watc
 	return status.Errorf(codes.Unimplemented, "health check via Watch not implemented")
 }
 
-// GetQuote produces a shipping quote (cost) in USD.
+// GetQuote 以美元为单位生成运费报价（费用）。
 func (s *server) GetQuote(ctx context.Context, in *pb.GetQuoteRequest) (*pb.GetQuoteResponse, error) {
 	log.Info("[GetQuote] received request")
 	defer log.Info("[GetQuote] completed request")
 
-	// 1. Generate a quote based on the total number of items to be shipped.
+	// 1. 根据待配送商品的总数生成报价。
 	count := 0
 	for _, item := range in.Items {
 		count += int(item.Quantity)
 	}
 	quote := CreateQuoteFromCount(count)
 
-	// 2. Generate a response.
+	// 2. 生成响应。
 	return &pb.GetQuoteResponse{
 		CostUsd: &pb.Money{
 			CurrencyCode: "USD",
@@ -137,37 +137,37 @@ func (s *server) GetQuote(ctx context.Context, in *pb.GetQuoteRequest) (*pb.GetQ
 
 }
 
-// ShipOrder mocks that the requested items will be shipped.
-// It supplies a tracking ID for notional lookup of shipment delivery status.
+// ShipOrder 模拟将请求的商品发货。
+// 它会提供一个物流单号，用于模拟查询配送状态。
 func (s *server) ShipOrder(ctx context.Context, in *pb.ShipOrderRequest) (*pb.ShipOrderResponse, error) {
 	log.Info("[ShipOrder] received request")
 	defer log.Info("[ShipOrder] completed request")
-	// 1. Create a Tracking ID
+	// 1. 创建物流单号
 	baseAddress := fmt.Sprintf("%s, %s, %s", in.Address.StreetAddress, in.Address.City, in.Address.State)
 	id := CreateTrackingId(baseAddress)
 
-	// 2. Generate a response.
+	// 2. 生成响应。
 	return &pb.ShipOrderResponse{
 		TrackingId: id,
 	}, nil
 }
 
 func initStats() {
-	//TODO(arbrown) Implement OpenTelemetry stats
+	// TODO(arbrown) 实现 OpenTelemetry 统计指标
 }
 
 func initTracing() {
-	// TODO(arbrown) Implement OpenTelemetry tracing
+	// TODO(arbrown) 实现 OpenTelemetry 链路追踪
 }
 
 func initProfiling(service, version string) {
-	// TODO(ahmetb) this method is duplicated in other microservices using Go
-	// since they are not sharing packages.
+	// TODO(ahmetb) 该函数在其他用 Go 编写的微服务中也有重复实现，
+	// 因为各服务之间并不共享包。
 	for i := 1; i <= 3; i++ {
 		if err := profiler.Start(profiler.Config{
 			Service:        service,
 			ServiceVersion: version,
-			// ProjectID must be set if not running on GCP.
+			// 若非运行在 GCP 上，则必须设置 ProjectID。
 			// ProjectID: "my-project",
 		}); err != nil {
 			log.Warnf("failed to start profiler: %+v", err)

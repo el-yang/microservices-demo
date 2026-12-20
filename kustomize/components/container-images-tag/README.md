@@ -1,12 +1,12 @@
-# Update the container image tag of the Online Boutique apps
+# 更新 Online Boutique 应用的容器镜像标签
 
-By default, the Online Boutique apps are targeting the latest release version (see the list of versions [here](https://github.com/GoogleCloudPlatform/microservices-demo/releases)). You may need to change this image tag to target a specific version, this Kustomize variation will help you setting this up.
+默认情况下，Online Boutique 应用指向最新的发布版本（版本列表见[此处](https://github.com/GoogleCloudPlatform/microservices-demo/releases)）。你可能需要修改该镜像标签以指向某个特定版本，本 Kustomize 变体可以帮助你完成配置。
 
-## Change the default container image tag via Kustomize
+## 通过 Kustomize 修改默认容器镜像标签
 
-To automate the deployment of the Online Boutique apps with a specific container imag tag, you can leverage the following variation with [Kustomize](../..).
+要自动化部署使用特定容器镜像标签的 Online Boutique，可以使用下面的 [Kustomize](../..) 变体。
 
-From the `kustomize/` folder at the root level of this repository, execute this command:
+在本仓库根目录的 `kustomize/` 目录下，执行以下命令：
 
 ```bash
 TAG=v1.0.0
@@ -14,9 +14,9 @@ sed -i "s/CONTAINER_IMAGES_TAG/$TAG/g" components/container-images-tag/kustomiza
 kustomize edit add component components/container-images-tag
 ```
 
-_Note: this Kustomize component will update the container image tag of the `image:` field in all `Deployments`._
+_注意：该 Kustomize 组件会更新所有 `Deployment` 的 `image:` 字段中的容器镜像标签。_
 
-This will update the `kustomize/kustomization.yaml` file which could be similar to:
+这会更新 `kustomize/kustomization.yaml` 文件，更新后的内容类似：
 
 ```yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -27,13 +27,13 @@ components:
 - components/container-images-tag
 ```
 
-You can locally render these manifests by running `kubectl kustomize .` as well as deploying them by running `kubectl apply -k .`.
+你可以运行 `kubectl kustomize .` 在本地渲染这些清单，也可以通过 `kubectl apply -k .` 进行部署。
 
-**Important notes:** if combining with the other variations, here are some considerations:
+**重要说明：** 如果与其他变体组合使用，请注意以下几点：
 
-- should be placed before `components/container-images-registry`
+- 应当放在 `components/container-images-registry` 之前
 
-So for example here is the order respected:
+例如，正确的顺序如下：
 
 ```yaml
 apiVersion: kustomize.config.k8s.io/v1beta1

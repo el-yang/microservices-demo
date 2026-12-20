@@ -23,11 +23,11 @@ import (
 	pb "github.com/GoogleCloudPlatform/microservices-demo/src/shippingservice/genproto"
 )
 
-// TestGetQuote is a basic check on the GetQuote RPC service.
+// TestGetQuote 是对 GetQuote RPC 服务的基本检查。
 func TestGetQuote(t *testing.T) {
 	s := server{}
 
-	// A basic test case to test logic and protobuf interactions.
+	// 一个用于验证业务逻辑与 protobuf 交互的基本测试用例。
 	req := &pb.GetQuoteRequest{
 		Address: &pb.Address{
 			StreetAddress: "Muffin Man",
@@ -56,7 +56,7 @@ func TestGetQuote(t *testing.T) {
 	}
 }
 
-// TestGetQuoteEmptyCart verifies that an empty cart returns a zero quote.
+// TestGetQuoteEmptyCart 验证空购物车会返回零运费报价。
 func TestGetQuoteEmptyCart(t *testing.T) {
 	s := server{}
 
@@ -79,11 +79,11 @@ func TestGetQuoteEmptyCart(t *testing.T) {
 	}
 }
 
-// TestShipOrder is a basic check on the ShipOrder RPC service.
+// TestShipOrder 是对 ShipOrder RPC 服务的基本检查。
 func TestShipOrder(t *testing.T) {
 	s := server{}
 
-	// A basic test case to test logic and protobuf interactions.
+	// 一个用于验证业务逻辑与 protobuf 交互的基本测试用例。
 	req := &pb.ShipOrderRequest{
 		Address: &pb.Address{
 			StreetAddress: "Muffin Man",
@@ -112,7 +112,7 @@ func TestShipOrder(t *testing.T) {
 	}
 }
 
-// TestTrackingIdFormat verifies the tracking ID matches the expected pattern.
+// TestTrackingIdFormat 验证物流单号符合预期的格式。
 func TestTrackingIdFormat(t *testing.T) {
 	pattern := regexp.MustCompile(`^[A-Z]{2}-\d+-\d+$`)
 
@@ -124,7 +124,7 @@ func TestTrackingIdFormat(t *testing.T) {
 	}
 }
 
-// TestTrackingIdUniqueness checks that generated IDs are not all identical.
+// TestTrackingIdUniqueness 检查生成的物流单号并非完全相同。
 func TestTrackingIdUniqueness(t *testing.T) {
 	seen := make(map[string]bool)
 	for i := 0; i < 50; i++ {
@@ -136,7 +136,7 @@ func TestTrackingIdUniqueness(t *testing.T) {
 	}
 }
 
-// TestCreateQuoteFromFloat verifies quote creation from float values.
+// TestCreateQuoteFromFloat 验证由浮点数值创建报价的逻辑。
 func TestCreateQuoteFromFloat(t *testing.T) {
 	tests := []struct {
 		name    string
@@ -162,7 +162,7 @@ func TestCreateQuoteFromFloat(t *testing.T) {
 	}
 }
 
-// TestCreateQuoteFromCount verifies count-based quote generation.
+// TestCreateQuoteFromCount 验证基于件数的报价生成逻辑。
 func TestCreateQuoteFromCount(t *testing.T) {
 	zeroQuote := CreateQuoteFromCount(0)
 	if zeroQuote.Dollars != 0 || zeroQuote.Cents != 0 {
@@ -175,7 +175,7 @@ func TestCreateQuoteFromCount(t *testing.T) {
 	}
 }
 
-// TestGetRandomLetterCode verifies the output is a valid uppercase letter.
+// TestGetRandomLetterCode 验证输出是一个合法的大写字母。
 func TestGetRandomLetterCode(t *testing.T) {
 	seen := make(map[uint32]bool)
 	for i := 0; i < 10000; i++ {
@@ -192,7 +192,7 @@ func TestGetRandomLetterCode(t *testing.T) {
 	}
 }
 
-// TestGetRandomNumber verifies the output has the correct number of digits.
+// TestGetRandomNumber 验证输出的数字位数正确。
 func TestGetRandomNumber(t *testing.T) {
 	for _, digits := range []int{1, 3, 5, 7, 10} {
 		result := getRandomNumber(digits)
@@ -203,7 +203,7 @@ func TestGetRandomNumber(t *testing.T) {
 	}
 }
 
-// TestQuoteString verifies the string representation of a Quote.
+// TestQuoteString 验证 Quote 的字符串表示。
 func TestQuoteString(t *testing.T) {
 	q := Quote{Dollars: 8, Cents: 99}
 	expected := "$8.99"

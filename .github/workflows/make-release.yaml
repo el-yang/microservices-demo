@@ -35,7 +35,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  id-token: write # required for Google Workload Identity Federation OIDC
+  id-token: write # Google Workload Identity Federation OIDC 所必需
 
 jobs:
   build-and-release:
@@ -44,7 +44,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          # Fetch all history for all tags and branches
+          # 拉取所有标签和分支的完整历史
           fetch-depth: 0
           token: ${{ secrets.RELEASE_PAT || secrets.GITHUB_TOKEN }}
 
@@ -64,11 +64,11 @@ jobs:
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
         with:
-          # Supports either WIF (recommended) or Service Account key credentials
+          # 支持 WIF（推荐）或服务账号密钥凭据
           workload_identity_provider: ${{ secrets.RELEASE_GCP_WORKLOAD_IDENTITY_PROVIDER || secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ secrets.RELEASE_GCP_SERVICE_ACCOUNT || secrets.GCP_SERVICE_ACCOUNT }}
           credentials_json: ${{ secrets.RELEASE_GCP_CREDENTIALS_JSON || secrets.GCP_CREDENTIALS_JSON }}
-          # Only fail if none of the auth secrets are set
+          # 仅当所有认证密钥都未设置时才失败
           create_credentials_file: true
 
       - name: Set up Cloud SDK
@@ -90,7 +90,7 @@ jobs:
           GIT_AUTHOR_NAME: ${{ github.actor }}
           GIT_AUTHOR_EMAIL: ${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com
         run: |
-          # Attribute release commits to the triggering maintainer so cla/google passes
+          # 将发布提交归属到触发工作流的维护者，以便通过 cla/google 检查
           git config --global user.name "${GIT_AUTHOR_NAME}"
           git config --global user.email "${GIT_AUTHOR_EMAIL}"
 
@@ -103,7 +103,7 @@ jobs:
           PR_BODY: |
             This PR releases Online Boutique `${{ inputs.version }}`.
 
-            ## Tasks
+            ## 任务
             - [ ] Checks are all passing
             - [ ] Deploy production environment (https://cymbal-shops.retail.cymbal.dev)
             - [ ] Merge PR

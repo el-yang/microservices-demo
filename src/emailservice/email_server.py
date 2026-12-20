@@ -36,13 +36,13 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
 
-# @TODO: Temporarily removed in https://github.com/GoogleCloudPlatform/microservices-demo/pull/3196
+# @TODO: 已在 https://github.com/GoogleCloudPlatform/microservices-demo/pull/3196 中临时移除
 # import googlecloudprofiler
 
 from logger import getJSONLogger
 logger = getJSONLogger('emailservice-server')
 
-# Loads confirmation email template from file
+# 从文件加载订单确认邮件模板
 env = Environment(
     loader=FileSystemLoader('templates'),
     autoescape=select_autoescape(['html', 'xml'])
@@ -141,10 +141,10 @@ def initStackdriverProfiling():
   try:
     project_id = os.environ["GCP_PROJECT_ID"]
   except KeyError:
-    # Environment variable not set
+    # 未设置环境变量
     pass
 
-  # @TODO: Temporarily removed in https://github.com/GoogleCloudPlatform/microservices-demo/pull/3196
+  # @TODO: 已在 https://github.com/GoogleCloudPlatform/microservices-demo/pull/3196 中临时移除
   # for retry in range(1,4):
   #   try:
   #     if project_id:
@@ -166,7 +166,7 @@ def initStackdriverProfiling():
 if __name__ == '__main__':
   logger.info('starting the email service in dummy mode.')
 
-  # Profiler
+  # 性能剖析器（Profiler）
   try:
     if "DISABLE_PROFILER" in os.environ:
       raise KeyError()
@@ -176,7 +176,7 @@ if __name__ == '__main__':
   except KeyError:
       logger.info("Profiler disabled.")
 
-  # Tracing
+  # 链路追踪（Tracing）
   try:
     if os.environ["ENABLE_TRACING"] == "1":
       otel_endpoint = os.getenv("COLLECTOR_SERVICE_ADDR", "localhost:4317")

@@ -12,14 +12,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Create the Memorystore (redis) instance
+# 创建 Memorystore（Redis）实例
 resource "google_redis_instance" "redis-cart" {
   name           = "redis-cart"
   memory_size_gb = 1
   region         = var.region
 
-  # count specifies the number of instances to create;
-  # if var.memorystore is true then the resource is enabled
+  # count 指定要创建的实例数量；
+  # 当 var.memorystore 为 true 时启用该资源
   count          = var.memorystore ? 1 : 0
 
   redis_version  = "REDIS_7_0"
@@ -30,15 +30,15 @@ resource "google_redis_instance" "redis-cart" {
   ]
 }
 
-# Edit contents of Memorystore kustomization.yaml file to target new Memorystore (redis) instance
+# 修改 Memorystore 的 kustomization.yaml 文件内容，使其指向新建的 Memorystore（Redis）实例
 resource "null_resource" "kustomization-update" {
   provisioner "local-exec" {
     interpreter = ["bash", "-exc"]
     command     = "sed -i \"s/REDIS_CONNECTION_STRING/${google_redis_instance.redis-cart[0].host}:${google_redis_instance.redis-cart[0].port}/g\" ../kustomize/components/memorystore/kustomization.yaml"
   }
 
-  # count specifies the number of instances to create;
-  # if var.memorystore is true then the resource is enabled
+  # count 指定要创建的实例数量；
+  # 当 var.memorystore 为 true 时启用该资源
   count          = var.memorystore ? 1 : 0
 
   depends_on = [

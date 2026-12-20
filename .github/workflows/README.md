@@ -1,51 +1,51 @@
-# GitHub Actions Workflows
+# GitHub Actions 工作流
 
-This page describes the CI/CD workflows for the Online Boutique app, which run in [Github Actions](https://github.com/GoogleCloudPlatform/microservices-demo/actions).
+本页介绍 Online Boutique 应用的 CI/CD 工作流，它们在 [GitHub Actions](https://github.com/GoogleCloudPlatform/microservices-demo/actions) 中运行。
 
-## Infrastructure
+## 基础设施
 
-The CI/CD pipelines for Online Boutique run on standard GitHub-hosted runners (Ubuntu). 
+Online Boutique 的 CI/CD 流水线运行在 GitHub 托管的标准 runner（Ubuntu）上。
 
-We also host a test GKE cluster, which is where the deploy tests run. Every PR has its own namespace in the cluster.
+我们还托管了一个测试用 GKE 集群，部署测试就在该集群上运行。每个 PR 在集群中都有自己独立的命名空间。
 
-## Workflows
+## 工作流
 
-**Note**: In order for the current CI/CD setup to work on your pull request, you must branch directly off the repo (no forks). This is because the Github secrets necessary for these tests aren't copied over when you fork.
+**注意**：为了让当前的 CI/CD 配置在你的拉取请求上生效，你必须直接从本仓库拉出分支（不要使用 fork）。这是因为 fork 时不会复制这些测试所需的 GitHub secrets。
 
-### Code Tests - [ci-pr.yaml](ci-pr.yaml)
+### 代码测试 - [ci-pr.yaml](ci-pr.yaml)
 
-These tests run on every commit for every open PR, as well as any commit to main / any release branch. Currently, this workflow runs only Go unit tests.
+这些测试会在每个未关闭 PR 的每次提交、以及向 main 分支或任何发布分支的每次提交时运行。目前，该工作流只运行 Go 单元测试。
 
 
-### Deploy Tests- [ci-pr.yaml](ci-pr.yaml)
+### 部署测试 - [ci-pr.yaml](ci-pr.yaml)
 
-These tests run on every commit for every open PR, as well as any commit to main / any release branch. This workflow:
+这些测试会在每个未关闭 PR 的每次提交、以及向 main 分支或任何发布分支的每次提交时运行。该工作流会：
 
-1. Creates a dedicated GKE namespace for that PR, if it doesn't already exist, in the PR GKE cluster.
-2. Uses `skaffold run` to build and push the images specific to that PR commit. Then skaffold deploys those images, via `kubernetes-manifests`, to the PR namespace in the test cluster.
-3. Tests to make sure all the pods start up and become ready.
-4. Gets the LoadBalancer IP for the frontend service.
-5. Comments that IP in the pull request, for staging.
+1. 如果 PR 对应的 GKE 命名空间尚不存在，就在 PR 专用 GKE 集群中为该 PR 创建一个独立命名空间。
+2. 使用 `skaffold run` 构建并推送该 PR 提交专属的镜像，然后 skaffold 通过 `kubernetes-manifests` 将这些镜像部署到测试集群中该 PR 的命名空间。
+3. 测试并确认所有 Pod 都能启动并进入就绪状态。
+4. 获取 frontend 服务的 LoadBalancer IP。
+5. 将该 IP 以评论形式发到拉取请求中，用于预发布验证。
 
-### Push and Deploy Latest - [push-deploy](push-deploy.yml)
+### 推送并部署最新版本 - [push-deploy](push-deploy.yml)
 
-This is the Continuous Deployment workflow, and it runs on every commit to the main branch. This workflow:
+这是持续部署工作流，会在每次向 main 分支提交时运行。该工作流会：
 
-1. Builds the container images for every service, tagging as `latest`.
-2. Pushes those images to Google Container Registry.
+1. 为每个服务构建容器镜像，并打上 `latest` 标签。
+2. 将这些镜像推送到 Google Container Registry。
 
-Note that this workflow does not update the image tags used in `release/kubernetes-manifests.yaml` - these release manifests are tied to a stable `v0.x.x` release.
+注意，该工作流不会更新 `release/kubernetes-manifests.yaml` 中使用的镜像标签 —— 这些发布清单绑定的是稳定的 `v0.x.x` 发布版本。
 
-### Cleanup - [cleanup.yaml](cleanup.yaml)
+### 清理 - [cleanup.yaml](cleanup.yaml)
 
-This workflow runs on an hourly schedule (and can be triggered manually via `workflow_dispatch`) to delete PR-specific GKE namespaces (`pr<N>`) in the test cluster for pull requests that have been closed or merged.
+该工作流按小时定时运行（也可以通过 `workflow_dispatch` 手动触发），用于在测试集群中删除那些已关闭或已合并的拉取请求所对应的 PR 专用 GKE 命名空间（`pr<N>`）。
 
-### Manual Release Builder - [make-release.yaml](make-release.yaml)
+### 手动发布构建器 - [make-release.yaml](make-release.yaml)
 
-This workflow is manually triggered via the `workflow_dispatch` event to automate the release process. When run, it:
-1. Validates the release version format.
-2. Automates the build and push of container images to Google Cloud Build.
-3. Automatically regenerates Kubernetes manifests and Kustomize bases.
-4. Packages and pushes the Helm chart.
-5. Branches and tags the repository.
-6. Opens a new Pull Request targeting `main` with the release checklist.
+该工作流通过 `workflow_dispatch` 事件手动触发，用于自动化发布流程。运行时它会：
+1. 校验发布版本号的格式。
+2. 自动完成容器镜像的构建并推送到 Google Cloud Build。
+3. 自动重新生成 Kubernetes 清单和 Kustomize 基础配置。
+4. 打包并推送 Helm Chart。
+5. 为仓库创建分支并打标签。
+6. 自动发起一个目标分支为 `main` 的新 Pull Request，并附上发布检查清单。

@@ -22,7 +22,7 @@ on:
 permissions:
   contents: read
 
-# Prevent concurrent deployments for the same PR
+# 防止同一个 PR 并发部署
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.id }}
   cancel-in-progress: true
@@ -37,7 +37,7 @@ env:
 jobs:
   deployment-tests:
     runs-on: ubuntu-24.04
-    # Block fork PRs from running privileged GKE staging deploys with GCP Workload Identity.
+    # 阻止来自 fork 的 PR 使用 GCP Workload Identity 运行需要特权的 GKE 预发布部署。
     if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository }}
     environment: gke-staging
     permissions:
@@ -215,15 +215,15 @@ jobs:
       timeout-minutes: 5
       run: |
         set -x
-        # Start fresh loadgenerator pod so stats reflect this deployment
+        # 重启 loadgenerator Pod，使统计数据反映本次部署
         kubectl delete pod -l app=loadgenerator
-        # Wait for requests to come in (runs while GCP provisions frontend-external LB IP)
+        # 等待请求到来（同时 GCP 正在为 frontend-external 预配负载均衡 IP）
         REQUEST_COUNT="0"
         while [[ "${REQUEST_COUNT:-0}" -lt "50" ]]; do
             sleep 3
             REQUEST_COUNT=$(kubectl logs -l app=loadgenerator -c main 2>/dev/null | grep Aggregated | tail -n 1 | awk '{print $2}' || true)
         done
-        # Ensure there are no errors hitting endpoints
+        # 确保访问各端点时没有错误
         ERROR_COUNT=$(kubectl logs -l app=loadgenerator -c main | grep Aggregated | tail -n 1 | awk '{print $3}' | sed "s/[(][^)]*[)]//g")
         if [[ "${ERROR_COUNT:-0}" -gt "0" ]]; then
           exit 1

@@ -29,22 +29,22 @@ namespace cartservice.cartstore
 
         public AlloyDBCartStore(IConfiguration configuration)
         {
-            // Create a Cloud Secrets client.
+            // 创建 Cloud Secrets 客户端。
             SecretManagerServiceClient client = SecretManagerServiceClient.Create();
             var projectId = configuration["PROJECT_ID"];
             var secretId = configuration["ALLOYDB_SECRET_NAME"];
             SecretVersionName secretVersionName = new SecretVersionName(projectId, secretId, "latest");
 
             AccessSecretVersionResponse result = client.AccessSecretVersion(secretVersionName);
-            // Convert the payload to a string. Payloads are bytes by default.
+            // 将载荷转换为字符串。载荷默认是字节类型。
             string alloyDBPassword = result.Payload.Data.ToStringUtf8().TrimEnd('\r', '\n');
         
-            // TODO: Create a separate user for connecting within the application
-            // rather than using our superuser
+            // TODO: 为应用内的连接创建单独的用户，
+            // 而不是直接使用超级用户
             string alloyDBUser = "postgres";
             string databaseName = configuration["ALLOYDB_DATABASE_NAME"];
-            // TODO: Consider splitting workloads into read vs. write and take
-            // advantage of the AlloyDB read pools
+            // TODO: 考虑将读写负载拆分，充分利用
+            // AlloyDB 的只读池（read pool）
             string primaryIPAddress = configuration["ALLOYDB_PRIMARY_IP"];
             connectionString = "Host="          +
                                primaryIPAddress +
@@ -77,7 +77,7 @@ namespace cartservice.cartstore
 
             var totalQuantity = quantity + currentQuantity;
 
-            // Use INSERT ... ON CONFLICT to prevent duplicate key error
+            // 使用 INSERT ... ON CONFLICT 避免主键冲突错误
             var insertCmd = $@"
                 INSERT INTO {tableName} (userId, productId, quantity)
                 VALUES ('{userId}', '{productId}', {totalQuantity})

@@ -1,5 +1,5 @@
-# frontend
+# frontend（前端）
 
-Run the following command to restore dependencies to `vendor/` directory:
+运行以下命令将依赖恢复到 `vendor/` 目录：
 
     dep ensure --vendor-only

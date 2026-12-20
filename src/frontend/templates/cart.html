@@ -27,9 +27,9 @@
 
         {{ if eq (len $.items) 0 }}
         <section class="empty-cart-section">
-            <h3>Your shopping cart is empty!</h3>
-            <p>Items you add to your shopping cart will appear here.</p>
-            <a class="cymbal-button-primary" href="{{ $.baseUrl }}/" role="button">Continue Shopping</a>
+            <h3>您的购物车是空的！</h3>
+            <p>您加入购物车的商品会显示在这里。</p>
+            <a class="cymbal-button-primary" href="{{ $.baseUrl }}/" role="button">继续购物</a>
         </section>
         {{ else }}
         <section class="container">
@@ -39,15 +39,15 @@
 
                     <div class="row mb-3 py-2">
                         <div class="col-4 pl-md-0">
-                            <h3>Cart ({{ $.cart_size }})</h3>
+                            <h3>购物车（{{ $.cart_size }}）</h3>
                         </div>
                         <div class="col-8 pr-md-0 text-right">
                             <form method="POST" action="{{ $.baseUrl }}/cart/empty">
                                 <button class="cymbal-button-secondary cart-summary-empty-cart-button" type="submit">
-                                    Empty Cart
+                                    清空购物车
                                 </button>
                                 <a class="cymbal-button-primary" href="{{ $.baseUrl }}/" role="button">
-                                    Continue Shopping
+                                    继续购物
                                 </a>
                             </form>
                         </div>
@@ -68,12 +68,12 @@
                             </div>
                             <div class="row cart-summary-item-row-item-id-row">
                                 <div class="col">
-                                    SKU #{{ .Item.Id }}
+                                    商品编号 #{{ .Item.Id }}
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col">
-                                    Quantity: {{ .Quantity }}
+                                    数量：{{ .Quantity }}
                                 </div>
                                 <div class="col pr-md-0 text-right">
                                     <strong>
@@ -86,12 +86,12 @@
                     {{ end }}
 
                     <div class="row cart-summary-shipping-row">
-                        <div class="col pl-md-0">Shipping</div>
+                        <div class="col pl-md-0">运费</div>
                         <div class="col pr-md-0 text-right">{{ renderMoney .shipping_cost }}</div>
                     </div>
 
                     <div class="row cart-summary-total-row">
-                        <div class="col pl-md-0">Total</div>
+                        <div class="col pl-md-0">合计</div>
                         <div class="col pr-md-0 text-right">{{ renderMoney .total_cost }}</div>
                     </div>
 
@@ -103,13 +103,13 @@
 
                         <div class="row">
                             <div class="col">
-                                <h3>Shipping Address</h3>
+                                <h3>收货地址</h3>
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="col cymbal-form-field">
-                                <label for="email">E-mail Address</label>
+                                <label for="email">电子邮箱</label>
                                 <input type="email" id="email"
                                     name="email" value="someone@example.com" required>
                             </div>
@@ -117,7 +117,7 @@
 
                         <div class="form-row">
                             <div class="col cymbal-form-field">
-                                <label for="street_address">Street Address</label>
+                                <label for="street_address">街道地址</label>
                                 <input type="text" name="street_address"
                                     id="street_address" value="1600 Amphitheatre Parkway" required>
                             </div>
@@ -125,7 +125,7 @@
 
                         <div class="form-row">
                             <div class="col cymbal-form-field">
-                                <label for="zip_code">Zip Code</label>
+                                <label for="zip_code">邮政编码</label>
                                 <input type="text"
                                     name="zip_code" id="zip_code" value="94043" required pattern="\d{4,5}">
                             </div>
@@ -133,7 +133,7 @@
 
                         <div class="form-row">
                             <div class="col cymbal-form-field">
-                                <label for="city">City</label>
+                                <label for="city">城市</label>
                                 <input type="text" name="city" id="city"
                                     value="Mountain View" required>
                                 </div>
@@ -141,27 +141,27 @@
 
                         <div class="form-row">
                             <div class="col-md-5 cymbal-form-field">
-                                <label for="state">State</label>
+                                <label for="state">州/省</label>
                                 <input type="text" name="state" id="state"
                                     value="CA" required>
                             </div>
                             <div class="col-md-7 cymbal-form-field">
-                                <label for="country">Country</label>
+                                <label for="country">国家/地区</label>
                                 <input type="text" id="country"
-                                    placeholder="Country Name"
+                                    placeholder="国家/地区名称"
                                     name="country" value="United States" required>
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="col">
-                                <h3 class="payment-method-heading">Payment Method</h3>
+                                <h3 class="payment-method-heading">支付方式</h3>
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="col cymbal-form-field">
-                                <label for="credit_card_number">Credit Card Number</label>
+                                <label for="credit_card_number">信用卡号</label>
                                 <input type="text" id="credit_card_number"
                                     name="credit_card_number"
                                     placeholder="0000000000000000"
@@ -172,25 +172,25 @@
 
                         <div class="form-row">
                             <div class="col-md-5 cymbal-form-field">
-                                <label for="credit_card_expiration_month">Month</label>
+                                <label for="credit_card_expiration_month">月份</label>
                                 <select name="credit_card_expiration_month" id="credit_card_expiration_month">
-                                    <option value="1">January</option>
-                                    <option value="2">February</option>
-                                    <option value="3">March</option>
-                                    <option value="4">April</option>
-                                    <option value="5">May</option>
-                                    <option value="6">June</option>
-                                    <option value="7">July</option>
-                                    <option value="8">August</option>
-                                    <option value="9">September</option>
-                                    <option value="10">October</option>
-                                    <option value="11">November</option>
-                                    <option value="12">January</option>
+                                    <option value="1">1 月</option>
+                                    <option value="2">2 月</option>
+                                    <option value="3">3 月</option>
+                                    <option value="4">4 月</option>
+                                    <option value="5">5 月</option>
+                                    <option value="6">6 月</option>
+                                    <option value="7">7 月</option>
+                                    <option value="8">8 月</option>
+                                    <option value="9">9 月</option>
+                                    <option value="10">10 月</option>
+                                    <option value="11">11 月</option>
+                                    <option value="12">12 月</option>
                                 </select>
                                 <img src="{{ $.baseUrl }}/static/icons/Hipster_DownArrow.svg" alt="" class="cymbal-dropdown-chevron">
                             </div>
                             <div class="col-md-4 cymbal-form-field">
-                                    <label for="credit_card_expiration_year">Year</label>
+                                    <label for="credit_card_expiration_year">年份</label>
                                     <select name="credit_card_expiration_year" id="credit_card_expiration_year">
                                     {{ range $i, $y := $.expiration_years}}<option value="{{$y}}"
                                         {{if eq $i 1 -}}
@@ -210,7 +210,7 @@
                         <div class="form-row justify-content-center">
                             <div class="col text-center">
                                 <button class="cymbal-button-primary" type="submit">
-                                    Place Order
+                                    提交订单
                                 </button>
                             </div>
                         </div>
@@ -221,7 +221,7 @@
 
             </div>
         </section>
-        {{ end }} <!-- end if $.items -->
+        {{ end }} <!-- 结束 if $.items -->
 
     </main>
 

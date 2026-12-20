@@ -12,41 +12,41 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Default values for onlineboutique.
-# This is a YAML-formatted file.
-# Declare variables to be passed into your templates.
+# onlineboutique 的默认值。
+# 本文件为 YAML 格式，
+# 用于声明传入各模板的变量。
 
 images:
   repository: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo
-  # Overrides the image tag whose default is the chart appVersion.
+  # 覆盖镜像标签，默认值为 Chart 的 appVersion。
   tag: ""
 
 serviceAccounts:
-  # Specifies whether service accounts should be created.
+  # 指定是否创建 ServiceAccount。
   create: true
-  # Annotations to add to the service accounts.
+  # 要添加到 ServiceAccount 上的注解（annotations）。
   annotations: {}
-  # Annotations to add only for the cartservice app. This allows to follow the least privilege principle where only cartservice needs to connect to external database for example via Workload Identity.
+  # 仅添加到 cartservice 应用上的注解。这样可以遵循最小权限原则：只有 cartservice 需要通过 Workload Identity 等方式连接外部数据库。
   annotationsOnlyForCartservice: false
 
 networkPolicies:
-  # Specifies if the NetworkPolicies are created or not. If true, one fine granular NetworkPolicy per app is created.
+  # 指定是否创建 NetworkPolicy。若为 true，则为每个应用创建一个细粒度的 NetworkPolicy。
   create: false
 
 sidecars:
-  # Specifies if the Sidecars are created or not. If true, one fine granular Sidecar per app is created.
+  # 指定是否创建 Sidecar。若为 true，则为每个应用创建一个细粒度的 Sidecar。
   create: false
 
 authorizationPolicies:
-  # Specifies if the AuthorizationPolicies are created or not. If true, one fine granular AuthorizationPolicy per app is created.
+  # 指定是否创建 AuthorizationPolicy。若为 true，则为每个应用创建一个细粒度的 AuthorizationPolicy。
   create: false
 
 opentelemetryCollector:
   create: false
   name: opentelemetrycollector
-  # Specifies the project id for the otel collector. If set as "PROJECT_ID" (default value), an initContainer will automatically retrieve the project id value from the metadata server.
+  # 指定 otel collector 使用的项目 ID。若保持默认值 "PROJECT_ID"，initContainer 会自动从元数据服务器获取项目 ID。
   projectId: "PROJECT_ID"
-  # Resource requests and limits for the initContainer that retrieves the project id.
+  # 用于获取项目 ID 的 initContainer 的资源请求与限制。
   initContainerResources:
     requests:
       cpu: 50m
@@ -127,7 +127,7 @@ frontend:
   name: frontend
   externalService: true
   cymbalBranding: false
-  # One of: local, gcp, aws, azure, onprem, alibaba. When not set, defaults to "local" unless running in GKE, otherwise auto-sets to gcp.
+  # 可选值：local、gcp、aws、azure、onprem、alibaba。未设置时默认为 "local"；若运行在 GKE 上则自动设为 gcp。
   platform: local
   singleSharedSession: false
   virtualService:
@@ -151,7 +151,7 @@ loadGenerator:
   create: true
   name: loadgenerator
   checkFrontendInitContainer: true
-  # Resource requests and limits for the initContainer that checks the frontend is reachable.
+  # 用于检查 frontend 是否可达的 initContainer 的资源请求与限制。
   initContainerResources:
     requests:
       cpu: 50m
@@ -181,7 +181,7 @@ paymentService:
 productCatalogService:
   create: true
   name: productcatalogservice
-  # Specifies an extra latency to any request on productcatalogservice, by default no extra latency.
+  # 指定对 productcatalogservice 的每个请求额外注入的延迟，默认不注入延迟。
   extraLatency: ""
   resources:
     requests:
@@ -214,13 +214,13 @@ shippingService:
       memory: 128Mi
 
 cartDatabase:
-  # Specifies the type of the cartservice's database, could be either redis or spanner.
+  # 指定 cartservice 使用的数据库类型，可选 redis 或 spanner。
   type: redis
   connectionString: "redis-cart:6379"
   inClusterRedis:
     create: true
     name: redis-cart
-    # Uses the public redis image from Docker Hub, otherwise will use the images.repository.
+    # 使用 Docker Hub 上的公共 redis 镜像；否则使用 images.repository 指定的仓库。
     publicRepository: true
   externalRedisTlsOrigination:
     enable: false
@@ -229,7 +229,7 @@ cartDatabase:
     endpointPort: ""
     certificate: ""
 
-# @TODO: This service is not currently available in Helm.
+# @TODO: 该服务目前尚未在 Helm 中提供。
 # https://github.com/GoogleCloudPlatform/microservices-demo/tree/main/kustomize/components/shopping-assistant
 shoppingAssistantService:
   create: false

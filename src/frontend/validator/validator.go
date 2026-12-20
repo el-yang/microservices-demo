@@ -23,9 +23,9 @@ import (
 
 var validate *validator.Validate
 
-// init() is a special function that will run when this package is imported.
-// It instantiates a SINGLE instance of *validator.Validate with the added
-// benefit of caching struct info and validations.
+// init() 是一个特殊函数，会在导入本包时自动执行。
+// 它只创建唯一一个 *validator.Validate 实例，
+// 额外的好处是可以缓存结构体信息与校验规则。
 func init() {
 	validate = validator.New(validator.WithRequiredStructEnabled())
 }
@@ -56,7 +56,7 @@ type SetCurrencyPayload struct {
 	Currency string `validate:"required,iso4217"`
 }
 
-// Implementations of the 'Payload' interface.
+// 'Payload' 接口的实现。
 func (ad *AddToCartPayload) Validate() error {
 	return validate.Struct(ad)
 }
@@ -69,15 +69,15 @@ func (sc *SetCurrencyPayload) Validate() error {
 	return validate.Struct(sc)
 }
 
-// Reusable error response function.
+// 可复用的错误响应函数。
 func ValidationErrorResponse(err error) error {
 	validationErrs, ok := err.(validator.ValidationErrors)
 	if !ok {
-		return errors.New("invalid validation error format")
+		return errors.New("校验错误格式无效")
 	}
 	var msg string
 	for _, err := range validationErrs {
-		msg += fmt.Sprintf("Field '%s' is invalid: %s\n", err.Field(), err.Tag())
+		msg += fmt.Sprintf("字段 '%s' 的取值不合法：%s\n", err.Field(), err.Tag())
 	}
 	return fmt.Errorf("%s", msg)
 }

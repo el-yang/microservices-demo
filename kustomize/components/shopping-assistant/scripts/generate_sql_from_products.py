@@ -21,17 +21,17 @@ fields = [
     'categories'
 ]
 
-# Load the produts JSON
+# 加载商品 JSON 文件
 with open("products.json", 'r') as f:
     data = json.load(f)
 
-# Generate SQL INSERT statements
+# 生成 SQL INSERT 语句
 for product in data['products']:
     columns = ', '.join(fields)
     placeholders = ', '.join(['{}'] * len(fields))
     sql = f"INSERT INTO {table_name} ({columns}) VALUES ({placeholders});"
 
-    # Escape single quotes within product data 
+    # 转义商品数据中的单引号 
     product['name'] = product['name'].replace("'", "")
     product['description'] = product['description'].replace("'", "")
 
@@ -46,5 +46,5 @@ for product in data['products']:
         f"'{','.join(product['categories'])}'"
     )
 
-    # Render the formatted SQL query
+    # 输出格式化后的 SQL 查询
     print(sql.format(*escaped_values))

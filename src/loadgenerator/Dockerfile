@@ -40,10 +40,10 @@ WORKDIR /loadgen
 
 COPY --from=builder /install /usr/local
 
-# Add application code.
+# 添加应用代码。
 COPY locustfile.py .
 
-# enable gevent support in debugger
+# 在调试器中启用 gevent 支持
 ENV GEVENT_SUPPORT=True
 
 ENTRYPOINT locust --host="http://${FRONTEND_ADDR}" --headless -u "${USERS:-10}" -r "${RATE:-1}" 2>&1

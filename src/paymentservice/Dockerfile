@@ -14,8 +14,8 @@
 
 FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS builder
 
-# Some packages (e.g. @google-cloud/profiler) require additional
-# deps for post-install scripts
+# 某些包（例如 @google-cloud/profiler）需要额外的
+# 依赖才能执行安装后脚本
 RUN apk add --update --no-cache \
     python3 \
     make \
@@ -35,7 +35,7 @@ WORKDIR /usr/src/app
 
 COPY --from=builder /usr/src/app/node_modules ./node_modules
 
-# Verify native addons (e.g. pprof.node) match the runtime Node ABI and arch
+# 校验原生扩展模块（例如 pprof.node）与运行时 Node 的 ABI 及 CPU 架构是否匹配
 RUN node -e "require('@google-cloud/profiler')"
 
 COPY . .

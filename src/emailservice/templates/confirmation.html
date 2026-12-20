@@ -17,7 +17,7 @@
 
 <html>
   <head>
-    <title>Your Order Confirmation</title>
+    <title>您的订单确认</title>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   </head>
   <style>
@@ -26,20 +26,20 @@
     }
   </style>
   <body>
-    <h2>Your Order Confirmation</h2>
-    <p>Thanks for shopping with us!<p>
-    <h3>Order ID</h3>
+    <h2>您的订单确认</h2>
+    <p>感谢您在我们这里购物！</p>
+    <h3>订单编号</h3>
     <p>#{{ order.order_id }}</p>
-    <h3>Shipping</h3>
+    <h3>配送信息</h3>
     <p>#{{ order.shipping_tracking_id }}</p>
     <p>{{ order.shipping_cost.units }}. {{ "%02d" | format(order.shipping_cost.nanos // 10000000) }} {{ order.shipping_cost.currency_code }}</p>
     <p>{{ order.shipping_address.street_address_1 }}, {{order.shipping_address.street_address_2}}, {{order.shipping_address.city}}, {{order.shipping_address.country}} {{order.shipping_address.zip_code}}</p>
-    <h3>Items</h3>
+    <h3>商品清单</h3>
     <table style="width:100%">
         <tr>
-          <th>Item No.</th>
-          <th>Quantity</th> 
-          <th>Price</th>
+          <th>商品编号</th>
+          <th>数量</th> 
+          <th>价格</th>
         </tr>
         {% for item in order.items %}
         <tr>

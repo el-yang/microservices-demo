@@ -88,7 +88,7 @@ func ensureSessionID(next http.Handler) http.HandlerFunc {
 		c, err := r.Cookie(cookieSessionID)
 		if err == http.ErrNoCookie {
 			if os.Getenv("ENABLE_SINGLE_SHARED_SESSION") == "true" {
-				// Hard coded user id, shared across sessions
+				// 硬编码的用户 ID，在所有会话之间共享
 				sessionID = "12345678-1234-1234-1234-123456789123"
 			} else {
 				u, _ := uuid.NewRandom()

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-# Set defaults for the google Terraform provider.
+# 为 google Terraform provider 设置默认值。
 provider "google" {
   project = var.project_id
   region  = "us-central1"
@@ -22,14 +22,14 @@ provider "google" {
 }
 
 terraform {
-  # Store the state inside a Google Cloud Storage bucket.
+  # 将 Terraform 状态保存在 Google Cloud Storage 存储桶中。
   backend "gcs" {
     bucket = "cicd-terraform-state"
     prefix = "terraform-state"
   }
 }
 
-# Enable Google Cloud APIs.
+# 启用 Google Cloud API。
 module "enable_google_apis" {
   source                      = "terraform-google-modules/project-factory/google//modules/project_services"
   version                     = "~> 18.0"
@@ -43,7 +43,7 @@ module "enable_google_apis" {
   project_id = var.project_id
 }
 
-# Google Cloud Storage for storing Terraform state (.tfstate).
+# 用于存储 Terraform 状态（.tfstate）的 Google Cloud Storage。
 resource "google_storage_bucket" "terraform_state_storage_bucket" {
   name                        = "cicd-terraform-state"
   location                    = "us"
@@ -56,8 +56,8 @@ resource "google_storage_bucket" "terraform_state_storage_bucket" {
   }
 }
 
-# Google Cloud IAM service account for GKE clusters.
-# We avoid using the Compute Engine default service account because it's too permissive.
+# 供 GKE 集群使用的 Google Cloud IAM 服务账号。
+# 我们不使用 Compute Engine 默认服务账号，因为它的权限过于宽泛。
 resource "google_service_account" "gke_clusters_service_account" {
   account_id   = "gke-clusters-service-account"
   display_name = "My Service Account"
@@ -94,7 +94,7 @@ resource "google_project_iam_member" "gke_clusters_service_account_role_stackdri
   member  = "serviceAccount:${google_service_account.gke_clusters_service_account.email}"
 }
 
-# The GKE cluster used for pull-request (PR) staging deployments.
+# 用于拉取请求（PR）预发布部署的 GKE 集群。
 resource "google_container_cluster" "prs_gke_cluster" {
   name                = "prs-gke-cluster"
   location            = "us-central1"
@@ -109,8 +109,8 @@ resource "google_container_cluster" "prs_gke_cluster" {
       service_account = google_service_account.gke_clusters_service_account.email
     }
   }
-  # Need an empty ip_allocation_policy to overcome an error related to autopilot node pool constraints.
-  # Workaround from https://github.com/hashicorp/terraform-provider-google/issues/10782#issuecomment-1024488630
+  # 需要提供一个空的 ip_allocation_policy 来规避与 Autopilot 节点池约束相关的错误。
+  # 规避方案来自 https://github.com/hashicorp/terraform-provider-google/issues/10782#issuecomment-1024488630
   ip_allocation_policy {
   }
 }

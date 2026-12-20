@@ -12,8 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# DEPLOYSTACK - this file is the cloudbuild for running testing automatically
-# in the testing rig
+# DEPLOYSTACK —— 本文件是在测试环境中自动运行测试所用的 Cloud Build 配置
 
 steps:
    - name: 'bash'

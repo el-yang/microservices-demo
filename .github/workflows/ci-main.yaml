@@ -15,7 +15,7 @@
 name: "Continuous Integration - Main/Release"
 on:
   push:
-    # Run on pushes to main or release/* when application code or deployed manifests change
+    # 当应用代码或部署清单发生变化时，在推送到 main 或 release/* 分支时运行
     branches:
       - main
       - release/*
@@ -177,15 +177,15 @@ jobs:
       timeout-minutes: 5
       run: |
         set -x
-        # Start fresh loadgenerator pod so stats reflect this deployment
+        # 重启 loadgenerator Pod，使统计数据反映本次部署
         kubectl delete pod -l app=loadgenerator
-        # Wait for requests to come in
+        # 等待请求到来
         REQUEST_COUNT="0"
         while [[ "${REQUEST_COUNT:-0}" -lt "50" ]]; do
             sleep 3
             REQUEST_COUNT=$(kubectl logs -l app=loadgenerator -c main 2>/dev/null | grep Aggregated | tail -n 1 | awk '{print $2}' || true)
         done
-        # Ensure there are no errors hitting endpoints
+        # 确保访问各端点时没有错误
         ERROR_COUNT=$(kubectl logs -l app=loadgenerator -c main | grep Aggregated | tail -n 1 | awk '{print $3}' | sed "s/[(][^)]*[)]//g")
         if [[ "${ERROR_COUNT:-0}" -gt "0" ]]; then
           exit 1

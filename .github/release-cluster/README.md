@@ -1,18 +1,18 @@
-# cymbal-shops.retail.cymbal.dev manifests
+# cymbal-shops.retail.cymbal.dev 的部署清单
 
-This directory contains extra deploy manifests for configuring Online Boutique solution on GKE for cymbal-shops.retail.cymbal.dev.
+本目录包含额外的部署清单，用于在 GKE 上为 cymbal-shops.retail.cymbal.dev 配置 Online Boutique 解决方案。
 
-_Note: before moving forward, the Online Boutique apps should already be deployed [on the online-boutique-release GKE cluster](/docs/releasing#10-deploy-releasekubernetes-manifestsyaml-to-our-online-boutique-release-gke-cluster)._
+_注意：在继续之前，Online Boutique 应用应当已经[部署到 online-boutique-release GKE 集群](/docs/releasing/README.md)。_
 
-## Public static IP address
+## 公网静态 IP 地址
 
-Create the static public IP address:
+创建静态公网 IP 地址：
 ```
-STATIC_IP_NAME=online-boutique-ip # name hard-coded in: frontend-ingress.yaml
+STATIC_IP_NAME=online-boutique-ip # 该名称硬编码在：frontend-ingress.yaml 中
 gcloud compute addresses create $STATIC_IP_NAME --global
 ```
 
-When ready to do so, you could grab this public IP address and update your DNS:
+准备好之后，可以获取这个公网 IP 地址并更新你的 DNS：
 ```
 gcloud compute addresses describe $STATIC_IP_NAME \
     --global \
@@ -21,55 +21,55 @@ gcloud compute addresses describe $STATIC_IP_NAME \
 
 ## Cloud Armor
 
-Set up Cloud Armor:
+配置 Cloud Armor：
 ```
-SECURITY_POLICY_NAME=online-boutique-security-policy # Name hard-coded in: backendconfig.yaml
+SECURITY_POLICY_NAME=online-boutique-security-policy # 该名称硬编码在：backendconfig.yaml 中
 gcloud compute security-policies create $SECURITY_POLICY_NAME \
-    --description "Block various attacks"
+    --description "拦截各类攻击"
 gcloud compute security-policies rules create 1000 \
     --security-policy $SECURITY_POLICY_NAME \
     --expression "evaluatePreconfiguredExpr('xss-stable')" \
     --action "deny-403" \
-    --description "XSS attack filtering"
+    --description "XSS 攻击过滤"
 gcloud compute security-policies rules create 12345 \
     --security-policy $SECURITY_POLICY_NAME \
     --expression "evaluatePreconfiguredExpr('cve-canary')" \
     --action "deny-403" \
-    --description "CVE-2021-44228 and CVE-2021-45046"
+    --description "CVE-2021-44228 与 CVE-2021-45046"
 gcloud compute security-policies update $SECURITY_POLICY_NAME \
     --enable-layer7-ddos-defense
 gcloud compute security-policies update $SECURITY_POLICY_NAME \
     --log-level=VERBOSE
 ```
 
-## SSL Policy
+## SSL 策略
 
-Set up an SSL policy in order to later set up a redirect from HTTP to HTTPs:
+配置 SSL 策略，以便后续设置从 HTTP 到 HTTPS 的重定向：
 ```
-SSL_POLICY_NAME=online-boutique-ssl-policy # Name hard-coded in: frontendconfig.yaml
+SSL_POLICY_NAME=online-boutique-ssl-policy # 该名称硬编码在：frontendconfig.yaml 中
 gcloud compute ssl-policies create $SSL_POLICY_NAME \
     --profile COMPATIBLE  \
     --min-tls-version 1.0
 ```
 
-## Deploy Kubernetes manifests
+## 部署 Kubernetes 清单
 
-Deploy the Kubernetes manifests in this current folder:
+部署当前目录中的 Kubernetes 清单：
 ```
 kubectl apply -f .
 ```
 
-Wait for the `ManagedCertificate` to be provisioned. This usually takes about 30 minutes.
+等待 `ManagedCertificate` 完成预配。这通常需要大约 30 分钟。
 ```
 kubectl get managedcertificates
 ```
 
-Remove the default `LoadBalancer` `Service` not used at this point:
+删除此时不再使用的默认 `LoadBalancer` 类型 `Service`：
 ```
 kubectl delete service frontend-external
 ```
 
-Remove the `loadgenerator` `Deployment` not used at this point:
+删除此时不再使用的 `loadgenerator` `Deployment`：
 ```
 kubectl delete deployment loadgenerator
 ```

@@ -20,7 +20,7 @@ import time
 import traceback
 from concurrent import futures
 
-# @TODO: Temporarily removed in https://github.com/GoogleCloudPlatform/microservices-demo/pull/3196
+# @TODO: 已在 https://github.com/GoogleCloudPlatform/microservices-demo/pull/3196 中临时移除
 # import googlecloudprofiler
 
 from google.auth.exceptions import DefaultCredentialsError
@@ -45,10 +45,10 @@ def initStackdriverProfiling():
   try:
     project_id = os.environ["GCP_PROJECT_ID"]
   except KeyError:
-    # Environment variable not set
+    # 未设置环境变量
     pass
 
-  # @TODO: Temporarily removed in https://github.com/GoogleCloudPlatform/microservices-demo/pull/3196
+  # @TODO: 已在 https://github.com/GoogleCloudPlatform/microservices-demo/pull/3196 中临时移除
   # for retry in range(1,4):
   #   try:
   #     if project_id:
@@ -69,18 +69,18 @@ def initStackdriverProfiling():
 class RecommendationService(demo_pb2_grpc.RecommendationServiceServicer, health_pb2_grpc.HealthServicer):
     def ListRecommendations(self, request, context):
         max_responses = 5
-        # fetch list of products from product catalog stub
+        # 从商品目录服务（stub）获取商品列表
         cat_response = product_catalog_stub.ListProducts(demo_pb2.Empty())
         product_ids = [x.id for x in cat_response.products]
         filtered_products = list(set(product_ids)-set(request.product_ids))
         num_products = len(filtered_products)
         num_return = min(max_responses, num_products)
-        # sample list of indicies to return
+        # 随机抽取要返回的商品下标
         indices = random.sample(range(num_products), num_return)
-        # fetch product ids from indices
+        # 根据下标获取对应的商品 ID
         prod_list = [filtered_products[i] for i in indices]
         logger.info("[Recv ListRecommendations] product_ids={}".format(prod_list))
-        # build and return response
+        # 构建并返回响应
         response = demo_pb2.ListRecommendationsResponse()
         response.product_ids.extend(prod_list)
         return response
@@ -135,20 +135,20 @@ if __name__ == "__main__":
     channel = grpc.insecure_channel(catalog_addr)
     product_catalog_stub = demo_pb2_grpc.ProductCatalogServiceStub(channel)
 
-    # create gRPC server
+    # 创建 gRPC 服务器
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))
 
-    # add class to gRPC server
+    # 将服务类注册到 gRPC 服务器
     service = RecommendationService()
     demo_pb2_grpc.add_RecommendationServiceServicer_to_server(service, server)
     health_pb2_grpc.add_HealthServicer_to_server(service, server)
 
-    # start server
+    # 启动服务器
     logger.info("listening on port: " + port)
     server.add_insecure_port('[::]:'+port)
     server.start()
 
-    # keep alive
+    # 保持进程常驻
     try:
          while True:
             time.sleep(10000)

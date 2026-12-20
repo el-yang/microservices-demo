@@ -15,9 +15,9 @@
 apiVersion: kustomize.config.k8s.io/v1alpha1
 kind: Component
 patches:
-# cartservice - replace REDIS_ADDR by ALLOYDB_PRIMARY_IP for the cartservice Deployment
-# Potentially later we'll factor in splitting traffic to primary/read pool, but for now
-# we'll just manage the primary instance
+# cartservice —— 在 cartservice 的 Deployment 中把 REDIS_ADDR 替换为 ALLOYDB_PRIMARY_IP
+# 后续可能会考虑将流量拆分到主实例与只读池，但目前
+# 只管理主实例
 - patch: |-
     apiVersion: apps/v1
     kind: Deployment
@@ -41,7 +41,7 @@ patches:
                 value: ALLOYDB_SECRET_NAME_VAL
               - name: PROJECT_ID
                 value: PROJECT_ID_VAL
-# cartservice - add the GSA annotation for the cartservice KSA
+# cartservice —— 为 cartservice 的 KSA（Kubernetes 服务账号）添加 GSA 注解
 - patch: |-
     apiVersion: v1
     kind: ServiceAccount
@@ -49,7 +49,7 @@ patches:
       name: cartservice
       annotations:
         iam.gke.io/gcp-service-account: ALLOYDB_USER_GSA_ID
-# productcatalogservice - replace ALLOYDB environments
+# productcatalogservice —— 替换 ALLOYDB 相关环境变量
 - patch: |-
     apiVersion: apps/v1
     kind: Deployment
@@ -75,7 +75,7 @@ patches:
                 value: PROJECT_ID_VAL
               - name: REGION
                 value: REGION_VAL
-# productcatalogservice - add the GSA annotation for the productcatalogservice KSA
+# productcatalogservice —— 为 productcatalogservice 的 KSA 添加 GSA 注解
 - patch: |-
     apiVersion: v1
     kind: ServiceAccount
@@ -83,14 +83,14 @@ patches:
       name: productcatalogservice
       annotations:
         iam.gke.io/gcp-service-account: ALLOYDB_USER_GSA_ID
-# redis - remove the redis-cart Deployment
+# redis —— 删除 redis-cart 的 Deployment
 - patch: |-
     apiVersion: apps/v1
     kind: Deployment
     metadata:
       name: redis-cart
     $patch: delete
-# redis - remove the redis-cart Service
+# redis —— 删除 redis-cart 的 Service
 - patch: |-
     apiVersion: v1
     kind: Service

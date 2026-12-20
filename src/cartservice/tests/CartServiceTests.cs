@@ -41,13 +41,13 @@ namespace cartservice.tests
         [Fact]
         public async Task GetItem_NoAddItemBefore_EmptyCartReturned()
         {
-            // Setup test server and client
+            // 搭建测试用服务端与客户端
             using var server = await _host.StartAsync();
             var httpClient = server.GetTestClient();
 
             string userId = Guid.NewGuid().ToString();
 
-            // Create a GRPC communication channel between the client and the server
+            // 在客户端与服务端之间创建 gRPC 通信通道
             var channel = GrpcChannel.ForAddress(httpClient.BaseAddress, new GrpcChannelOptions
             {
                 HttpClient = httpClient
@@ -63,20 +63,20 @@ namespace cartservice.tests
             var cart = await cartClient.GetCartAsync(request);
             Assert.NotNull(cart);
 
-            // All grpc objects implement IEquitable, so we can compare equality with by-value semantics
+            // 所有 gRPC 对象都实现了 IEquatable，因此可以按值语义比较是否相等
             Assert.Equal(new Cart(), cart);
         }
 
         [Fact]
         public async Task AddItem_ItemExists_Updated()
         {
-            // Setup test server and client
+            // 搭建测试用服务端与客户端
             using var server = await _host.StartAsync();
             var httpClient = server.GetTestClient();
 
             string userId = Guid.NewGuid().ToString();
 
-            // Create a GRPC communication channel between the client and the server
+            // 在客户端与服务端之间创建 gRPC 通信通道
             var channel = GrpcChannel.ForAddress(httpClient.BaseAddress, new GrpcChannelOptions
             {
                 HttpClient = httpClient
@@ -93,10 +93,10 @@ namespace cartservice.tests
                 }
             };
 
-            // First add - nothing should fail
+            // 第一次添加 —— 不应出现任何失败
             await client.AddItemAsync(request);
 
-            // Second add of existing product - quantity should be updated
+            // 第二次添加已存在的商品 —— 数量应被更新
             await client.AddItemAsync(request);
 
             var getCartRequest = new GetCartRequest
@@ -109,26 +109,26 @@ namespace cartservice.tests
             Assert.Single(cart.Items);
             Assert.Equal(2, cart.Items[0].Quantity);
 
-            // Cleanup
+            // 清理
             await client.EmptyCartAsync(new EmptyCartRequest { UserId = userId });
         }
 
         [Fact]
         public async Task AddItem_New_Inserted()
         {
-            // Setup test server and client
+            // 搭建测试用服务端与客户端
             using var server = await _host.StartAsync();
             var httpClient = server.GetTestClient();
 
             string userId = Guid.NewGuid().ToString();
 
-            // Create a GRPC communication channel between the client and the server
+            // 在客户端与服务端之间创建 gRPC 通信通道
             var channel = GrpcChannel.ForAddress(httpClient.BaseAddress, new GrpcChannelOptions
             {
                 HttpClient = httpClient
             });
 
-            // Create a proxy object to work with the server
+            // 创建用于与服务端交互的代理对象
             var client = new CartServiceClient(channel);
 
             var request = new AddItemRequest

@@ -1,20 +1,20 @@
-# Exclude the loadgenerator
+# 排除 loadgenerator
 
-By default, when you deploy Online Boutique, its [loadgenerator](/src/loadgenerator/) will also be deployed.
+默认情况下，部署 Online Boutique 时也会一并部署它的 [loadgenerator（负载生成器）](/src/loadgenerator/)。
 
-You can use this Kustomize component to exclude the loadgenerator.
+你可以使用这个 Kustomize 组件排除 loadgenerator。
 
-Note: This Kustomize component has not been tested with [other Kustomize Components](/kustomize/components/) that rely on the loadgenerator.
+注意：本 Kustomize 组件尚未与依赖 loadgenerator 的[其他 Kustomize 组件](/kustomize/components/)一起测试过。
 
-## Use this component
+## 使用本组件
 
-From the `kustomize/` folder at the root level of this repository, execute this command:
+在本仓库根目录的 `kustomize/` 目录下，执行以下命令：
 
 ```bash
 kustomize edit add component components/without-loadgenerator
 ```
 
-This will update the `kustomize/kustomization.yaml` file which could be similar to:
+这会更新 `kustomize/kustomization.yaml` 文件，更新后的内容类似：
 
 ```yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -25,6 +25,6 @@ components:
 - components/without-loadgenerator
 ```
 
-You can then deploy Online Boutique and this component to your cluster using `kubectl apply -k .`. If you just want to render the YAML manifest (without deploying to your cluster), run `kubectl kustomize .`.
+之后你可以用 `kubectl apply -k .` 将 Online Boutique 与该组件一并部署到集群。如果只想渲染 YAML 清单（而不部署到集群），请运行 `kubectl kustomize .`。
 
-Learn more about Online Boutique's kustomize components at [/kustomize](/kustomize#readme).
+关于 Online Boutique 的 kustomize 组件，更多内容请参阅 [/kustomize](/kustomize#readme)。

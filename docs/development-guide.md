@@ -1,29 +1,27 @@
-# Development Guide 
+# 开发指南
 
-This doc explains how to build and run the Online Boutique source code locally using the `skaffold` command-line tool.  
+本文档说明如何借助命令行工具 `skaffold` 在本地构建并运行 Online Boutique 的源代码。
 
-## Prerequisites
+## 前置条件
 
 - [Docker for Desktop](https://www.docker.com/products/docker-desktop)
-- [kubectl](https://kubernetes.io/docs/tasks/tools/) (can be installed via `gcloud components install kubectl` for Option 1 - GKE)
-- [skaffold **2.0.2+**](https://skaffold.dev/docs/install/) (latest version recommended), a tool that builds and deploys Docker images in bulk. 
-- Clone the repository.
+- [kubectl](https://kubernetes.io/docs/tasks/tools/)（对于方案 1 - GKE，可通过 `gcloud components install kubectl` 安装）
+- [skaffold **2.0.2+**](https://skaffold.dev/docs/install/)（推荐使用最新版本），这是一个用于批量构建和部署 Docker 镜像的工具。
+- 克隆本仓库。
     ```sh
     git clone https://github.com/GoogleCloudPlatform/microservices-demo
     cd microservices-demo/
     ```
-- A Google Cloud project with Google Container Registry enabled. (for Option 1 - GKE)
-- [Minikube](https://minikube.sigs.k8s.io/docs/start/) (optional for Option 2 - Local Cluster)
-- [Kind](https://kind.sigs.k8s.io/) (optional for Option 2 - Local Cluster)
+- 一个已启用 Google Container Registry 的 Google Cloud 项目（用于方案 1 - GKE）。
+- [Minikube](https://minikube.sigs.k8s.io/docs/start/)（可选，用于方案 2 - 本地集群）
+- [Kind](https://kind.sigs.k8s.io/)（可选，用于方案 2 - 本地集群）
 
-## Option 1: Google Kubernetes Engine (GKE)
+## 方案 1：Google Kubernetes Engine（GKE）
 
-> 💡 Recommended if you're using Google Cloud and want to try it on
-> a realistic cluster. **Note**: If your cluster has Workload Identity enabled, 
-> [see these instructions](https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity#enable)
+> 💡 如果你使用 Google Cloud，并希望在一个更贴近真实环境的集群上尝试，推荐采用此方案。**注意**：如果你的集群启用了 Workload Identity，
+> [请参阅这些说明](https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity#enable)
 
-1.  Create a Google Kubernetes Engine cluster and make sure `kubectl` is pointing
-    to the cluster.
+1.  创建一个 Google Kubernetes Engine 集群，并确保 `kubectl` 指向该集群。
 
     ```sh
     gcloud services enable container.googleapis.com
@@ -37,8 +35,7 @@ This doc explains how to build and run the Online Boutique source code locally u
     kubectl get nodes
     ```
 
-2.  Enable Artifact Registry (AR) on your GCP project and configure the
-    `docker` CLI to authenticate to AR:
+2.  在你的 GCP 项目中启用 Artifact Registry（AR），并配置 `docker` CLI 向 AR 进行身份认证：
 
     ```sh
     gcloud services enable artifactregistry.googleapis.com
@@ -54,78 +51,70 @@ This doc explains how to build and run the Online Boutique source code locally u
     gcloud auth configure-docker -q 
     ```
 
-3.  In the root of this repository, run:
+3.  在仓库根目录下运行：
 
     ```
     skaffold run --default-repo=us-docker.pkg.dev/PROJECT_ID/microservices-demo
     ```
     
-    Where `PROJECT_ID` is replaced by your Google Cloud project ID.
+    其中 `PROJECT_ID` 需要替换为你的 Google Cloud 项目 ID。
 
-    This command:
+    该命令会依次执行以下操作：
 
-    - Builds the container images.
-    - Pushes them to AR.
-    - Applies the `./kubernetes-manifests` deploying the application to
-      Kubernetes.
+    - 构建容器镜像。
+    - 将镜像推送到 AR。
+    - 应用 `./kubernetes-manifests` 中的清单，把应用部署到 Kubernetes。
 
-    **Troubleshooting:** If you get "No space left on device" error on Google
-    Cloud Shell, you can build the images on Google Cloud Build: [Enable the
-    Cloud Build
-    API](https://console.cloud.google.com/flows/enableapi?apiid=cloudbuild.googleapis.com),
-    then run `skaffold run -p gcb --default-repo=us-docker.pkg.dev/[PROJECT_ID]/microservices-demo` instead.
+    **故障排查：** 如果在 Google Cloud Shell 上遇到 “No space left on device”（磁盘空间不足）错误，可以改用 Google Cloud Build 构建镜像：[启用 Cloud Build API](https://console.cloud.google.com/flows/enableapi?apiid=cloudbuild.googleapis.com)，
+    然后运行 `skaffold run -p gcb --default-repo=us-docker.pkg.dev/[PROJECT_ID]/microservices-demo`。
 
-4.  Find the IP address of your application, then visit the application on your
-    browser to confirm installation.
+4.  获取应用的外部 IP 地址，然后在浏览器中访问应用以确认部署成功。
 
         kubectl get service frontend-external
 
-5.  Navigate to `http://EXTERNAL-IP` to access the web frontend.
+5.  访问 `http://EXTERNAL-IP` 打开 Web 前端。
 
-## Option 2 - Local Cluster 
+## 方案 2：本地集群
 
-1. Launch a local Kubernetes cluster with one of the following tools:
+1. 使用下列任一工具启动本地 Kubernetes 集群：
 
-    - To launch **Minikube** (tested with Ubuntu Linux). Please, ensure that the
-       local Kubernetes cluster has at least:
-        - 4 CPUs
-        - 4.0 GiB memory
-        - 32 GB disk space
+    - 启动 **Minikube**（已在 Ubuntu Linux 上测试）。请确保本地 Kubernetes 集群至少具备：
+        - 4 个 CPU
+        - 4.0 GiB 内存
+        - 32 GB 磁盘空间
 
       ```shell
       minikube start --cpus=4 --memory 4096 --disk-size 32g
       ```
 
-    - To launch **Docker for Desktop** (tested with Mac/Windows). Go to Preferences:
-        - choose “Enable Kubernetes”,
-        - set CPUs to at least 3, and Memory to at least 6.0 GiB
-        - on the "Disk" tab, set at least 32 GB disk space
+    - 启动 **Docker for Desktop**（已在 Mac/Windows 上测试）。进入 Preferences（偏好设置）：
+        - 勾选 “Enable Kubernetes”，
+        - 将 CPU 设置为至少 3 个，内存至少 6.0 GiB
+        - 在 “Disk” 标签页中，将磁盘空间设置为至少 32 GB
 
-    - To launch a **Kind** cluster:
+    - 启动一个 **Kind** 集群：
 
       ```shell
       kind create cluster
       ```
 
-2. Run `kubectl get nodes` to verify you're connected to the respective control plane.
+2. 运行 `kubectl get nodes`，确认你已连接到对应的控制平面。
 
-3. Run `skaffold run` (first time will be slow, it can take ~20 minutes).
-   This will build and deploy the application. If you need to rebuild the images
-   automatically as you refactor the code, run `skaffold dev` command.
+3. 运行 `skaffold run`（首次运行会比较慢，大约需要 20 分钟）。
+   该命令会构建并部署应用。如果你需要在重构代码后自动重新构建镜像，请运行 `skaffold dev` 命令。
 
-4. Run `kubectl get pods` to verify the Pods are ready and running.
+4. 运行 `kubectl get pods`，确认各 Pod 已就绪并处于运行状态。
 
-5. Run `kubectl port-forward deployment/frontend 8080:8080` to forward a port to the frontend service.
+5. 运行 `kubectl port-forward deployment/frontend 8080:8080`，将本地端口转发到 frontend 服务。
 
-6. Navigate to `localhost:8080` to access the web frontend.
+6. 访问 `localhost:8080` 打开 Web 前端。
 
-## Adding a new microservice
+## 新增一个微服务
 
-In general, the set of core microservices for Online Boutique is fairly complete and unlikely to change in the future, but it can be useful to add an additional optional microservice that can be deployed to complement the core services.
+总体而言，Online Boutique 的核心微服务集合已经相当完整，未来不太会变动；但有时新增一个可选的附加微服务来补充核心服务会很有用。
 
-See the [Adding a new microservice](adding-new-microservice.md) guide for instructions on how to add a new microservice.
+关于如何新增微服务的步骤说明，请参阅[新增微服务](adding-new-microservice.md)指南。
 
-## Cleanup
+## 清理
 
-If you've deployed the application with `skaffold run` command, you can run
-`skaffold delete` to clean up the deployed resources.
+如果你使用 `skaffold run` 命令部署了应用，可以运行 `skaffold delete` 清理已部署的资源。

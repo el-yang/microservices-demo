@@ -17,12 +17,12 @@
 set -e
 set -x
 
-# Replace me
+# 请替换此处
 PROJECT_ID=$PROJECT_ID
 PROJECT_NUMBER=$PROJECT_NUMBER
 PGPASSWORD=$PGPASSWORD
 
-# Set sensible defaults
+# 设置合理的默认值
 REGION=us-central1
 USE_GKE_GCLOUD_AUTH_PLUGIN=True
 ALLOYDB_NETWORK=default
@@ -37,17 +37,17 @@ ALLOYDB_USER_GSA_NAME=alloydb-user-sa
 ALLOYDB_USER_GSA_ID=${ALLOYDB_USER_GSA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com
 ALLOYDB_SECRET_NAME=alloydb-secret
 
-# Enable services
+# 启用所需服务
 gcloud services enable alloydb.googleapis.com
 gcloud services enable servicenetworking.googleapis.com
 gcloud services enable secretmanager.googleapis.com
 gcloud services enable aiplatform.googleapis.com
 gcloud services enable generativelanguage.googleapis.com
 
-# Set our DB credentials behind the secret
+# 将数据库凭据保存到 Secret 中
 echo $PGPASSWORD | gcloud secrets create ${ALLOYDB_SECRET_NAME} --data-file=-
 
-# Set up needed service connection
+# 配置所需的服务连接
 gcloud compute addresses create ${ALLOYDB_SERVICE_NAME} \
     --global \
     --purpose=VPC_PEERING \
@@ -85,11 +85,11 @@ gcloud beta alloydb instances update ${ALLOYDB_INSTANCE_NAME} \
     --assign-inbound-public-ip=ASSIGN_IPV4 \
     --database-flags password.enforce_complexity=on
 
-# Fetch the primary and read IPs
+# 获取主实例与只读副本的 IP
 ALLOYDB_PRIMARY_IP=`gcloud alloydb instances list --region=${REGION} --cluster=${ALLOYDB_CLUSTER_NAME} --filter="INSTANCE_TYPE:PRIMARY" --format=flattened | sed -nE "s/ipAddress:\s*(.*)/\1/p"`
 ALLOYDB_READ_IP=`gcloud alloydb instances list --region=${REGION} --cluster=${ALLOYDB_CLUSTER_NAME} --filter="INSTANCE_TYPE:READ_POOL" --format=flattened | sed -nE "s/ipAddress:\s*(.*)/\1/p"`
 
-# Substitute environment values (alloydb/kustomization.yaml)
+# 替换环境相关取值（alloydb/kustomization.yaml）
 sed -i "s/PROJECT_ID_VAL/${PROJECT_ID}/g" kustomize/components/alloydb/kustomization.yaml
 sed -i "s/REGION_VAL/${REGION}/g" kustomize/components/alloydb/kustomization.yaml
 sed -i "s/ALLOYDB_PRIMARY_IP_VAL/${ALLOYDB_PRIMARY_IP}/g" kustomize/components/alloydb/kustomization.yaml
@@ -102,7 +102,7 @@ sed -i "s/ALLOYDB_PRODUCTS_DATABASE_NAME_VAL/${ALLOYDB_PRODUCTS_DATABASE_NAME}/g
 sed -i "s/ALLOYDB_PRODUCTS_TABLE_NAME_VAL/${ALLOYDB_PRODUCTS_TABLE_NAME}/g" kustomize/components/alloydb/kustomization.yaml
 sed -i "s/ALLOYDB_SECRET_NAME_VAL/${ALLOYDB_SECRET_NAME}/g" kustomize/components/alloydb/kustomization.yaml
 
-# Substitute environment values (kustomize/components/shopping-assistant/shoppingassistantservice.yaml)
+# 替换环境相关取值（kustomize/components/shopping-assistant/shoppingassistantservice.yaml）
 sed -i "s/PROJECT_ID_VAL/${PROJECT_ID}/g" kustomize/components/shopping-assistant/shoppingassistantservice.yaml
 sed -i "s/REGION_VAL/${REGION}/g" kustomize/components/shopping-assistant/shoppingassistantservice.yaml
 sed -i "s/ALLOYDB_CLUSTER_NAME_VAL/${ALLOYDB_CLUSTER_NAME}/g" kustomize/components/shopping-assistant/shoppingassistantservice.yaml
@@ -112,7 +112,7 @@ sed -i "s/ALLOYDB_TABLE_NAME_VAL/${ALLOYDB_PRODUCTS_TABLE_NAME}/g" kustomize/com
 sed -i "s/ALLOYDB_SECRET_NAME_VAL/${ALLOYDB_SECRET_NAME}/g" kustomize/components/shopping-assistant/shoppingassistantservice.yaml
 sed -i "s/ALLOYDB_USER_GSA_ID/${ALLOYDB_USER_GSA_ID}/g" kustomize/components/shopping-assistant/shoppingassistantservice.yaml
 
-# Create service account for the cart and shopping assistant services
+# 为购物车服务与购物助手服务创建服务账号
 gcloud iam service-accounts create ${ALLOYDB_USER_GSA_NAME} \
     --display-name=${ALLOYDB_USER_GSA_NAME}
 

@@ -21,7 +21,7 @@ on:
 permissions:
   contents: read
 
-# Ensure this workflow only runs for the most recent commit of a pull-request
+# 确保本工作流只针对拉取请求的最新一次提交运行
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true

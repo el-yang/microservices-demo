@@ -119,9 +119,9 @@ namespace cartservice.cartstore
                 using var reader = await cmd.ExecuteReaderAsync();
                 while (await reader.ReadAsync())
                 {
-                    // Only add the userId if something is in the cart.
-                    // This is based on how the cartservice example behaves.
-                    // An empty cart has no userId attached.
+                    // 只有购物车中存在商品时才设置 userId。
+                    // 这与 cartservice 示例的行为保持一致：
+                    // 空购物车不附带 userId。
                     cart.UserId = userId;
 
                     Hipstershop.CartItem item = new()

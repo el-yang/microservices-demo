@@ -16,23 +16,21 @@ apiVersion: v2
 name: onlineboutique
 description: A Helm chart for Kubernetes for Online Boutique
 
-# A chart can be either an 'application' or a 'library' chart.
+# Chart 可以是 'application'（应用）类型，也可以是 'library'（库）类型。
 #
-# Application charts are a collection of templates that can be packaged into versioned archives
-# to be deployed.
+# 应用型 Chart 是一组模板的集合，可以打包成带版本的归档文件用于部署。
 #
-# Library charts provide useful utilities or functions for the chart developer. They're included as
-# a dependency of application charts to inject those utilities and functions into the rendering
-# pipeline. Library charts do not define any templates and therefore cannot be deployed.
+# 库型 Chart 为 Chart 开发者提供实用的工具函数或模板辅助函数。
+# 它们作为应用型 Chart 的依赖被引入，以便把这些工具和函数注入到渲染流水线中。
+# 库型 Chart 不定义任何模板，因此不能单独部署。
 type: application
 
-# This is the chart version. This version number should be incremented each time you make changes
-# to the chart and its templates, including the app version.
-# Versions are expected to follow Semantic Versioning (https://semver.org/)
+# 这是 Chart 的版本号。每次修改 Chart 及其模板（包括 app 版本）时，
+# 都应递增该版本号。
+# 版本号应遵循语义化版本规范（https://semver.org/）
 version: 0.10.7
 
-# This is the version number of the application being deployed. This version number should be
-# incremented each time you make changes to the application. Versions are not expected to
-# follow Semantic Versioning. They should reflect the version the application is using.
-# It is recommended to use it with quotes.
+# 这是所部署应用的版本号。每次修改应用时都应递增该版本号。
+# 该版本号不要求遵循语义化版本规范，只需反映应用实际使用的版本。
+# 建议使用引号包裹。
 appVersion: "v0.10.7"

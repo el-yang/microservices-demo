@@ -23,17 +23,17 @@ from logger import getJSONLogger
 logger = getJSONLogger('recommendationservice-server')
 
 if __name__ == "__main__":
-    # get port
+    # 获取端口
     if len(sys.argv) > 1:
         port = sys.argv[1]
     else:
         port = "8080"
 
-    # set up server stub
+    # 创建服务端 stub（存根）
     channel = grpc.insecure_channel('localhost:'+port)
     stub = demo_pb2_grpc.RecommendationServiceStub(channel)
-    # form request
+    # 构造请求
     request = demo_pb2.ListRecommendationsRequest(user_id="test", product_ids=["test"])
-    # make call to server
+    # 调用服务端
     response = stub.ListRecommendations(request)
     logger.info(response)

@@ -163,15 +163,15 @@ func main() {
 	r.HandleFunc(baseUrl+"/bot", svc.chatBotHandler).Methods(http.MethodPost)
 
 	var handler http.Handler = r
-	handler = &logHandler{log: log, next: handler}     // add logging
-	handler = ensureSessionID(handler)                 // add session ID
-	handler = otelhttp.NewHandler(handler, "frontend") // add OTel tracing
+	handler = &logHandler{log: log, next: handler}     // 添加日志
+	handler = ensureSessionID(handler)                 // 添加会话 ID
+	handler = otelhttp.NewHandler(handler, "frontend") // 添加 OpenTelemetry 链路追踪
 
 	log.Infof("starting server on %s:%s", addr, srvPort)
 	log.Fatal(http.ListenAndServe(addr+":"+srvPort, handler))
 }
 func initStats(log logrus.FieldLogger) {
-	// TODO(arbrown) Implement OpenTelemtry stats
+	// TODO(arbrown) 实现 OpenTelemetry 统计指标
 }
 
 func initTracing(log logrus.FieldLogger, ctx context.Context, svc *frontendServer) (*sdktrace.TracerProvider, error) {
@@ -192,14 +192,14 @@ func initTracing(log logrus.FieldLogger, ctx context.Context, svc *frontendServe
 }
 
 func initProfiling(log logrus.FieldLogger, service, version string) {
-	// TODO(ahmetb) this method is duplicated in other microservices using Go
-	// since they are not sharing packages.
+	// TODO(ahmetb) 该函数在其他用 Go 编写的微服务中也有重复实现，
+	// 因为各服务之间并不共享包。
 	for i := 1; i <= 3; i++ {
 		log = log.WithField("retry", i)
 		if err := profiler.Start(profiler.Config{
 			Service:        service,
 			ServiceVersion: version,
-			// ProjectID must be set if not running on GCP.
+			// 若非运行在 GCP 上，则必须设置 ProjectID。
 			// ProjectID: "my-project",
 		}); err != nil {
 			log.Warnf("warn: failed to start profiler: %+v", err)

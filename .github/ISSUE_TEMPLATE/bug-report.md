@@ -1,34 +1,34 @@
 ---
-name: Bug report
-about: Create a report to help us improve
+name: 缺陷报告
+about: 创建报告以帮助我们改进
 title: ''
 labels: ''
 assignees: ''
 
 ---
 
-### Describe the bug 
-<!-- A clear and concise description of what the bug is. -->
+### 描述缺陷
+<!-- 清晰、简洁地说明这个缺陷是什么。 -->
 
-### To Reproduce 
-<!-- Steps to reproduce the behavior: -->
-<!-- 1. Built image '...' -->
-<!-- 2. Ran command '....' -->
-<!-- 3. See error -->
+### 复现步骤
+<!-- 复现该行为的步骤： -->
+<!-- 1. 构建的镜像 '...' -->
+<!-- 2. 运行的命令 '....' -->
+<!-- 3. 看到的错误 -->
 
-### Logs  
-<!-- Add logs to help explain your problem -->
+### 日志
+<!-- 添加日志以帮助说明你的问题 -->
 
-### Screenshots 
-<!-- If applicable, add screenshots to help explain your problem -->
+### 截图
+<!-- 如果适用，请添加截图以帮助说明你的问题 -->
 
-### Environment 
-<!--  - OS: [e.g. MacOS Big Sur v11.6] -->
-<!--  - Kubernetes distribution, version: [e.g. minikube, GKE (Standard or Autopilot), EKS, AWS ... ] -->
-<!--  - Any relevant tool version: [e.g. Docker v20.10.8] -->
+### 环境
+<!--  - 操作系统：[例如 MacOS Big Sur v11.6] -->
+<!--  - Kubernetes 发行版及版本：[例如 minikube、GKE（Standard 或 Autopilot）、EKS、AWS ... ] -->
+<!--  - 相关工具的版本：[例如 Docker v20.10.8] -->
 
-### Additional context 
-<!-- Add any other context about the problem here -->
+### 补充说明
+<!-- 在此添加关于该问题的任何其他背景信息 -->
 
-### Exposure 
-<!-- Is the bug intermittent, persistent? Is it widespread, local? -->
+### 影响范围
+<!-- 该缺陷是间歇性的还是持续性的？是大范围还是局部的？ -->

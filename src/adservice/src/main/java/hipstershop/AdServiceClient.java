@@ -28,7 +28,7 @@ import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/** A simple client that requests ads from the Ads Service. */
+/** 一个向广告服务请求广告的简单客户端。 */
 public class AdServiceClient {
 
   private static final Logger logger = LogManager.getLogger(AdServiceClient.class);
@@ -36,17 +36,17 @@ public class AdServiceClient {
   private final ManagedChannel channel;
   private final hipstershop.AdServiceGrpc.AdServiceBlockingStub blockingStub;
 
-  /** Construct client connecting to Ad Service at {@code host:port}. */
+  /** 构造连接到 {@code host:port} 上广告服务的客户端。 */
   private AdServiceClient(String host, int port) {
     this(
         ManagedChannelBuilder.forAddress(host, port)
-            // Channels are secure by default (via SSL/TLS). For the example we disable TLS to avoid
-            // needing certificates.
+            // 通道默认是安全的（基于 SSL/TLS）。本示例关闭了 TLS，
+            // 以省去管理证书的麻烦。
             .usePlaintext()
             .build());
   }
 
-  /** Construct client for accessing RouteGuide server using the existing channel. */
+  /** 使用已有通道构造客户端以访问广告服务。 */
   private AdServiceClient(ManagedChannel channel) {
     this.channel = channel;
     blockingStub = hipstershop.AdServiceGrpc.newBlockingStub(channel);
@@ -56,7 +56,7 @@ public class AdServiceClient {
     channel.shutdown().awaitTermination(5, TimeUnit.SECONDS);
   }
 
-  /** Get Ads from Server. */
+  /** 从服务端获取广告。 */
   public void getAds(String contextKey) {
     logger.info("Get Ads with context " + contextKey + " ...");
     AdRequest request = AdRequest.newBuilder().addContextKeys(contextKey).build();
@@ -95,11 +95,11 @@ public class AdServiceClient {
   }
 
   /**
-   * Ads Service Client main. If provided, the first element of {@code args} is the context key to
-   * get the ads from the Ads Service
+   * 广告服务客户端的 main 方法。如果提供了参数，{@code args} 的第一个元素
+   * 就是向广告服务请求广告时使用的上下文关键词
    */
   public static void main(String[] args) throws InterruptedException {
-    // Add final keyword to pass checkStyle.
+    // 加上 final 关键字以通过 checkStyle 检查。
     final String contextKeys = getStringOrDefaultFromArgs(args, 0, "camera");
     final String host = getStringOrDefaultFromArgs(args, 1, "localhost");
     final int serverPort = getPortOrDefaultFromArgs(args);

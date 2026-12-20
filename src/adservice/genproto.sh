@@ -15,7 +15,7 @@
 # limitations under the License.
 
 # [START gke_adservice_genproto]
-# protos are needed in adservice folder for compiling during Docker build.
+# Docker 构建期间需要 adservice 目录下的 proto 文件才能完成编译。
 
 mkdir -p proto && \
 cp ../../protos/demo.proto src/main/proto

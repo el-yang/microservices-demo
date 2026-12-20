@@ -14,7 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Builds and pushes docker image for each demo microservice.
+# 为每个演示微服务构建并推送 Docker 镜像。
 
 set -euo pipefail
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
@@ -27,10 +27,10 @@ REPO_PREFIX="${REPO_PREFIX:?REPO_PREFIX env variable must be specified}"
 PROJECT_ID="${PROJECT_ID:?PROJECT_ID env variable must be specified e.g. online-boutique-ci}"
 
 while IFS= read -d $'\0' -r dir; do
-    # build image
+    # 构建镜像
     svcname="$(basename "${dir}")"
     builddir="${dir}"
-    #PR 516 moved cartservice build artifacts one level down to src
+    # PR 516 将 cartservice 的构建产物下移了一层到 src 目录
     if [ $svcname == "cartservice" ]
     then
         builddir="${dir}/src"

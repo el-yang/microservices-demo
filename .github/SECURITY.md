@@ -1,7 +1,7 @@
-# Security Policy
+# 安全策略
 
-To report a security issue, please use [g.co/vulnz](https://g.co/vulnz).
+如需报告安全问题，请使用 [g.co/vulnz](https://g.co/vulnz)。
 
-The Google Security Team will respond within 5 working days of your report on g.co/vulnz.
+Google 安全团队将在你通过 g.co/vulnz 报告后的 5 个工作日内回复。
 
-We use g.co/vulnz for our intake, and do coordination and disclosure here using GitHub Security Advisory to privately discuss and fix the issue.
+我们使用 g.co/vulnz 受理问题，并通过 GitHub Security Advisory 在此协调和披露，私下讨论并修复该问题。

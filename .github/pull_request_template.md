@@ -1,16 +1,16 @@
-### Background 
-<!-- What was happening before this PR, and the problem(s) it solves -->
+### 背景
+<!-- 在这个 PR 之前是什么情况？它解决了哪些问题？ -->
 
-### Fixes 
-<!-- Link the issue(s) this PR fixes-->
-### Change Summary
-<!-- Short summary of the changes submitted -->
+### 修复的问题
+<!-- 链接本 PR 修复的 Issue -->
+### 修改摘要
+<!-- 简要概述本次提交的修改内容 -->
 
-### Additional Notes
-<!-- Any remaining concerns -->
+### 补充说明
+<!-- 任何遗留的疑虑或注意事项 -->
 
-### Testing Procedure
-<!-- If applicable, write how to test for reviewers-->
+### 测试步骤
+<!-- 如果适用，请写下供审阅者参考的测试方法 -->
 
-### Related PRs or Issues 
-<!-- Dependent PRs, or any relevant linked issues -->
+### 相关的 PR 或 Issue
+<!-- 有依赖关系的 PR 或任何相关的 Issue 链接 -->

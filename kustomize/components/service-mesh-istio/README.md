@@ -1,17 +1,17 @@
-# Service mesh with Istio
+# 基于 Istio 的服务网格
 
-You can use [Istio](https://istio.io) to enable [service mesh features](https://cloud.google.com/service-mesh/docs/overview) such as traffic management, observability, and security. Istio can be provisioned using Cloud Service Mesh (CSM), the Open Source Software (OSS) istioctl tool, or via other Istio providers. You can then label individual namespaces for sidecar injection and configure an Istio gateway to replace the frontend-external load balancer.
+你可以使用 [Istio](https://istio.io) 启用[服务网格功能](https://cloud.google.com/service-mesh/docs/overview)，例如流量管理、可观测性与安全性。Istio 可以通过 Cloud Service Mesh（CSM）、开源（OSS）的 `istioctl` 工具或其他 Istio 提供方来预配。之后，你可以为各个命名空间打上标签以启用 sidecar 注入，并配置 Istio 网关来替代 `frontend-external` 负载均衡器。
 
-# Setup
+# 环境准备
 
-The following CLI tools needs to be installed and in the PATH:
+以下 CLI 工具需要安装并位于 `PATH` 中：
 
 - `gcloud`
 - `kubectl`
 - `kustomize`
-- `istioctl` (optional)
+- `istioctl`（可选）
 
-1. Set-up some default environment variables.
+1. 设置一些默认环境变量。
 
    ```sh
    PROJECT_ID="<your-project-id>"
@@ -20,9 +20,9 @@ The following CLI tools needs to be installed and in the PATH:
    gcloud config set project $PROJECT_ID
    ```
 
-# Provision a GKE Cluster
+# 预配 GKE 集群
 
-1. Create an Autopilot GKE cluster.
+1. 创建一个 Autopilot GKE 集群。
 
    ```sh
    gcloud container clusters create-auto $CLUSTER_NAME \
@@ -30,41 +30,42 @@ The following CLI tools needs to be installed and in the PATH:
      --labels dev-tutorial=online-boutique
    ```
 
-   To make the best use of our service mesh, we need to have [GKE Workload Identity](https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity), and the [Kubernetes Gateway API resource definitions](https://cloud.google.com/kubernetes-engine/docs/how-to/deploying-gateways) enabled. Autopilot takes care of this for us.
+   为了充分发挥服务网格的能力，需要启用 [GKE Workload Identity](https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity) 以及 [Kubernetes Gateway API 资源定义](https://cloud.google.com/kubernetes-engine/docs/how-to/deploying-gateways)。Autopilot 会自动帮我们处理这些。
 
-1. Change our kubectl context for the newly created cluster.
+1. 将 kubectl 上下文切换到新建的集群。
 
    ```sh
    gcloud container clusters get-credentials $CLUSTER_NAME \
      --region $REGION
    ```
 
-# Provision and Configure Istio Service Mesh
+# 预配并配置 Istio 服务网格
 
-## (Option A) Provision managed Istio using Cloud Service Mesh
+## （方案 A）使用 Cloud Service Mesh 预配托管版 Istio
 
-Cloud Service Mesh (CSM) provides a service mesh experience that includes a fully managed control plane and data plane. The recommended way to [install CSM](https://cloud.google.com/service-mesh/docs/onboarding/provision-control-plane) uses [fleet management](https://cloud.google.com/kubernetes-engine/fleet-management/docs/fleet-creation).
+Cloud Service Mesh（CSM）提供了一种包含全托管控制平面与数据平面的服务网格体验。推荐的 [CSM 安装方式](https://cloud.google.com/service-mesh/docs/onboarding/provision-control-plane)使用了 [fleet 管理（fleet management）](https://cloud.google.com/kubernetes-engine/fleet-management/docs/fleet-creation)。
 
-1. Enable the Cloud Service Mesh and GKE Enterprise APIs.
+1. 启用 Cloud Service Mesh 与 GKE Enterprise API。
 
    ```sh
    gcloud services enable mesh.googleapis.com anthos.googleapis.com
    ```
 
-1. Enable service mesh support fleet-wide.
+1. 在整个 fleet 范围内启用服务网格支持。
 
    ```sh
    gcloud container fleet mesh enable
    ```
 
-1. Register the GKE cluster to the fleet.
+1. 将 GKE 集群注册到 fleet。
 
    ```sh
    gcloud container clusters update $CLUSTER_NAME \
      --location $REGION \
      --fleet-project $PROJECT_ID
+   ```
 
-1. Enable automatic management of the service mesh feature in the cluster.
+1. 启用集群内服务网格功能的自动管理。
 
    ```sh
    gcloud container fleet mesh update \
@@ -74,20 +75,20 @@ Cloud Service Mesh (CSM) provides a service mesh experience that includes a full
      --location $REGION
    ```
 
-1. Add the Istio injection labels to the default namespace.
+1. 为 `default` 命名空间添加 Istio 注入标签。
 
    ```sh
    kubectl label namespace default \
      istio.io/rev- istio-injection=enabled --overwrite
    ```
 
-1. Verify that the service mesh is fully provisioned. It will take several minutes for both the control plane and data plane to be ready.
+1. 确认服务网格已完成全部预配。控制平面与数据平面就绪需要几分钟时间。
 
    ```sh
    gcloud container fleet mesh describe
    ```
 
-   The output should be similar to:
+   输出应与下面类似：
    ```
    createTime: '2024-09-18T15:52:36.133664725Z'
    fleetDefaultMemberConfig:
@@ -129,44 +130,44 @@ Cloud Service Mesh (CSM) provides a service mesh experience that includes a full
    updateTime: '2024-09-18T16:15:05.957266437Z'
    ```
 
-1. (Optional) If you require Certificate Authority Service, you can configure it by [following these instructions](https://cloud.google.com/service-mesh/docs/security/certificate-authority-service).
+1. （可选）如果你需要 Certificate Authority Service，可以[按这些说明](https://cloud.google.com/service-mesh/docs/security/certificate-authority-service)进行配置。
 
-## (Option B) Provision Istio using istioctl
+## （方案 B）使用 istioctl 预配 Istio
 
-1. Alternatively you can install the open source version of Istio by following the [getting started guide](https://istio.io/latest/docs/setup/getting-started/).
+1. 或者，你可以按照[入门指南](https://istio.io/latest/docs/setup/getting-started/)安装开源版本的 Istio。
 
    ```sh
-   # Install istio 1.17 or above
+   # 安装 Istio 1.17 或更高版本
    istioctl install --set profile=minimal -y
 
-   # Enable sidecar injection for Kubernetes namespace(s) where microservices-demo is deployed
+   # 为部署 microservices-demo 的 Kubernetes 命名空间启用 sidecar 注入
    kubectl label namespace default istio-injection=enabled
 
-   # Make sure the istiod injection webhook port 15017 is accessible via GKE master nodes
-   # Otherwise your replicaset-controller may be blocked when trying to create new pods with: 
+   # 确保 istiod 注入 webhook 的 15017 端口可经由 GKE master 节点访问
+   # 否则 replicaset-controller 在尝试创建新 Pod 时可能会被阻塞，并报错：
    #   Error creating: Internal error occurred: failed calling 
    #     webhook "namespace.sidecar-injector.istio.io" ... context deadline exceeded
    gcloud compute firewall-rules list --filter="name~gke-[0-9a-z-]*-master"
    NAME                          NETWORK  DIRECTION  PRIORITY  ALLOW              DENY  DISABLED
    gke-online-boutique-c94d71e8-master  gke-vpc  INGRESS    1000      tcp:10250,tcp:443        False
 
-   # Update firewall rule (or create a new one) to allow webhook port 15017
+   # 更新防火墙规则（或新建一条）以放行 webhook 端口 15017
    gcloud compute firewall-rules update gke-online-boutique-c94d71e8-master \
     --allow tcp:10250,tcp:443,tcp:15017
    ```
 
-# Deploy Online Boutique with the Istio component
+# 使用 Istio 组件部署 Online Boutique
 
-Once the service mesh and namespace injection are configured, you can then deploy the Istio manifests using Kustomize. You should also include the [service-accounts component](../service-accounts) if you plan on using AuthorizationPolicies.
+服务网格与命名空间注入配置完成后，就可以使用 Kustomize 部署 Istio 清单了。如果你打算使用 AuthorizationPolicy，还应当一并启用 [service-accounts 组件](../service-accounts)。
 
-1. Enable the service-mesh-istio component.
+1. 启用 service-mesh-istio 组件。
 
    ```sh
    cd kustomize/
    kustomize edit add component components/service-mesh-istio
    ```
 
-   This will update the `kustomize/kustomization.yaml` file which could be similar to:
+   这会更新 `kustomize/kustomization.yaml` 文件，更新后的内容类似：
    ```yaml
    apiVersion: kustomize.config.k8s.io/v1beta1
    kind: Kustomization
@@ -176,15 +177,15 @@ Once the service mesh and namespace injection are configured, you can then deplo
    - components/service-mesh-istio
    ```
 
-   _Note: `service-mesh-istio` component includes the same delete patch as the `non-public-frontend` component. Trying to use both those components in your kustomization.yaml file will result in an error._
+   _注意：`service-mesh-istio` 组件包含了与 `non-public-frontend` 组件相同的删除补丁。如果在 kustomization.yaml 中同时使用这两个组件，将会导致报错。_
 
-1. Deploy the manifests.
+1. 部署清单。
 
    ```sh
    kubectl apply -k .
    ```
 
-   The output should be similar to:
+   输出应与下面类似：
    ```
    serviceaccount/adservice created
    serviceaccount/cartservice created
@@ -227,15 +228,15 @@ Once the service mesh and namespace injection are configured, you can then deplo
    virtualservice.networking.istio.io/frontend created
    ```
 
-# Verify that the deployment succeeded
+# 验证部署是否成功
 
-1. Check that the pods and the gateway are in a healthy and ready state.
+1. 检查 Pod 与网关是否处于健康、就绪状态。
 
    ```sh
    kubectl get pods,gateways,services
    ```
 
-   The output should be similar to:
+   输出应与下面类似：
    ```
    NAME                                         READY   STATUS    RESTARTS   AGE
    pod/adservice-6cbd9794f9-8c4gv               2/2     Running   0          47s
@@ -271,28 +272,28 @@ Once the service mesh and namespace injection are configured, you can then deplo
    service/shippingservice         ClusterIP      10.68.221.62    <none>           50051/TCP                      48s
    ```
 
-1. Find the external IP address of your Istio gateway.
+1. 获取 Istio 网关的外部 IP 地址。
 
    ```sh
    INGRESS_HOST="$(kubectl get gateway istio-gateway \
        -o jsonpath='{.status.addresses[*].value}')"
    ```
 
-1. Navigate to the frontend in a web browser.
+1. 在浏览器中访问前端。
 
    ```
    http://$INGRESS_HOST
    ```
 
-# Additional service mesh demos using Online Boutique 
+# 更多基于 Online Boutique 的服务网格演示
 
-- [Canary deployment](https://github.com/GoogleCloudPlatform/istio-samples/tree/master/istio-canary-gke)
-- [Security (mTLS, JWT, Authorization)](https://github.com/GoogleCloudPlatform/istio-samples/tree/master/security-intro)
-- [Cloud Operations (Stackdriver)](https://github.com/GoogleCloudPlatform/istio-samples/tree/master/istio-stackdriver)
-- [Stackdriver metrics (Open source Istio)](https://github.com/GoogleCloudPlatform/istio-samples/tree/master/stackdriver-metrics)
+- [金丝雀发布（Canary deployment）](https://github.com/GoogleCloudPlatform/istio-samples/tree/master/istio-canary-gke)
+- [安全（mTLS、JWT、授权）](https://github.com/GoogleCloudPlatform/istio-samples/tree/master/security-intro)
+- [Cloud Operations（Stackdriver）](https://github.com/GoogleCloudPlatform/istio-samples/tree/master/istio-stackdriver)
+- [Stackdriver 指标（开源 Istio）](https://github.com/GoogleCloudPlatform/istio-samples/tree/master/stackdriver-metrics)
 
-# Related resources
+# 相关资源
 
-- [Deploying classic istio-ingressgateway in ASM](https://cloud.google.com/service-mesh/docs/gateways#deploy_gateways)
-- [Uninstall Istio via istioctl](https://istio.io/latest/docs/setup/install/istioctl/#uninstall-istio)
-- [Uninstall Cloud Service Mesh](https://cloud.google.com/service-mesh/docs/uninstall)
+- [在 ASM 中部署经典 istio-ingressgateway](https://cloud.google.com/service-mesh/docs/gateways#deploy_gateways)
+- [通过 istioctl 卸载 Istio](https://istio.io/latest/docs/setup/install/istioctl/#uninstall-istio)
+- [卸载 Cloud Service Mesh](https://cloud.google.com/service-mesh/docs/uninstall)

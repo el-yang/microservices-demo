@@ -30,16 +30,16 @@
         <div id="chat-modal" class="chat-modal">
           <div id="bot-messages" class="bot-messages">
             <p class="bot-message">
-              <span class="bot-message-text">Hi, I'm the Cymbal Shops assistant. I can help you with your shopping experience.</span>
+              <span class="bot-message-text">你好，我是 Cymbal Shops 购物助手，很高兴为你的购物体验提供帮助。</span>
             </p>
             <p class="bot-message">
-              <span class="bot-message-text">What can I help you with?</span>
+              <span class="bot-message-text">有什么可以帮你的吗？</span>
             </p>
           </div>
           <div class="bot-input">
-            <input id="bot-input-text" type="text" style="margin-right: 30px;" class="bot-input-text" placeholder="Recommend me items...">
+            <input id="bot-input-text" type="text" style="margin-right: 30px;" class="bot-input-text" placeholder="帮我推荐一些商品……">
             <input type="file" class="bot-input-file-button"  onchange="getBase64()">
-            <button id="bot-input-button" class="bot-input-button">Send</button>
+            <button id="bot-input-button" class="bot-input-button">发送</button>
           </div>
         </div>
       </div>
@@ -92,7 +92,7 @@
       return;
     }
 
-    // Construct and render user message
+    // 构造并渲染用户消息
     console.log("bot button clicked");
     const message = botinput.value;
     console.log("message: " + message);
@@ -114,12 +114,12 @@
     botMessages.scrollTo(0, botMessages.scrollHeight);
     botinput.value = "";
 
-    // Disable send button and input field
+    // 禁用发送按钮与输入框
     botbutton.disabled = true;
     botinput.disabled = true;
-    console.log("bot is typing");
+    console.log("助手正在输入");
 
-    // Construct and render placeholder bot message
+    // 构造并渲染占位的助手消息
     const botMessage = document.createElement("p");
     botMessage.classList.add("bot-message-loading");
     const botMessageSpan = document.createElement("span");
@@ -130,7 +130,7 @@
     botMessages.appendChild(botMessage);
     botMessages.scrollTo(0, botMessages.scrollHeight);
 
-    // Request a response from the Shopping Assistant
+    // 向购物助手请求回复
     const response = await fetch("{{ $.baseUrl }}/bot", {
       method: "POST",
       headers: {
@@ -144,24 +144,24 @@
     const responseJson = await response.json();
     console.log(responseJson);
 
-    // Fetch the product IDs from the response
+    // 从回复中提取商品 ID
     const extractedIds = extractIdsFromString(responseJson.message);
     console.log(extractedIds);
 
-    // Replace the placeholder bot message text with the real response
-    // Making sure to remove any lists or product IDs from that message
+    // 用真实回复替换占位的助手消息文本
+    // 确保从该消息中移除所有列表或商品 ID
     botMessageSpan.innerText = responseJson.message.replace(/\n+[-*\d][\S\s]*/g, "");
     botMessage.classList.remove("bot-message-loading");
 
-    // If there are any product IDs...
+    // 如果存在商品 ID……
     if (extractedIds.length > 0) {
-      // Construct root products div
+      // 构造商品列表的根 div
       const botProductsDiv = document.createElement("div");
       botProductsDiv.classList.add("bot-products");
 
-      // For each product...
+      // 遍历每个商品……
       for (const id of extractedIds) {
-        // Retrieve product metadata from the Product Catalog
+        // 从商品目录服务获取商品元数据
         const productResponse = await fetch("{{ $.baseUrl }}/product-meta/" + id, {
           method: "GET",
           headers: {
@@ -170,38 +170,38 @@
         });
         const product = await productResponse.json();
 
-        // Construct main product div
+        // 构造商品主 div
         const botProductDiv = document.createElement("a");
         botProductDiv.classList.add("bot-product");
         botProductDiv.href = "{{ $.baseUrl }}/product/" + id;
 
-        // Construct product image
+        // 构造商品图片
         const botProductImg = document.createElement("img");
         botProductImg.src = product["picture"];
         botProductImg.classList.add("bot-product-img");
         botProductImg.onerror = function() { this.style.display = 'none'; };
         botProductDiv.appendChild(botProductImg);
 
-        // Construct product description div
+        // 构造商品描述 div
         const botProductDescription = document.createElement("div");
         botProductDescription.classList.add("bot-product-description");
         let productDescription = product["description"];
-        if (productDescription.length > 350) { // Shorten descriptions that are too long
+        if (productDescription.length > 350) { // 截断过长的商品描述
           productDescription = productDescription.substring(0, 330) + '...';
         }
         botProductDescription.innerHTML = "<b>" + product["name"] + "</b><br>" + productDescription;
         botProductDiv.appendChild(botProductDescription);
 
-        // Append main product div into the root products div
+        // 将商品主 div 追加到商品列表根 div 中
         botProductsDiv.appendChild(botProductDiv);
       }
-      // Render products
+      // 渲染商品
       botMessages.appendChild(botProductsDiv)
     }
 
     botMessages.scrollTo(0, botMessages.scrollHeight);
 
-    // Re-enable button and input field
+    // 重新启用发送按钮与输入框
     botbutton.disabled = false;
     botinput.disabled = false;
     botinput.focus();

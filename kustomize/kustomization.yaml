@@ -28,7 +28,7 @@ components:
 # - components/spanner
 # - components/service-mesh-istio
 # - components/without-loadgenerator
-# These must be run last and in this order
+# 以下组件必须最后启用，且按此顺序排列
 # - components/container-images-tag
 # - components/container-images-tag-suffix
 # - components/container-images-registry

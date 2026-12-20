@@ -14,15 +14,15 @@
 
 # [START cloudbuild_microservice_demo_cloudbuild]
 
-# This configuration file is used to build and deploy the app into a
-# GKE cluster using Google Cloud Build.
+# 本配置文件用于通过 Google Cloud Build 构建应用并将其部署到
+# GKE 集群。
 #
-# PREREQUISITES:
-# - Cloud Build service account must have role: "Kubernetes Engine Developer"
+# 前置条件：
+# - Cloud Build 服务账号必须拥有 "Kubernetes Engine Developer"（Kubernetes Engine 开发者）角色
 
-# USAGE:
-# GCP zone and GKE target cluster must be specified as substitutions
-# Example invocation:
+# 用法：
+# 必须通过 substitutions（替换变量）指定 GCP 区域和目标 GKE 集群
+# 调用示例：
 # `gcloud builds submit --config=cloudbuild.yaml --substitutions=_ZONE=us-central1-b,_CLUSTER=demo-app-staging .`
 
 steps:
@@ -35,7 +35,7 @@ steps:
     gcloud container clusters get-credentials --zone=$_ZONE $_CLUSTER;
     skaffold run -f=skaffold.yaml --default-repo=gcr.io/$PROJECT_ID;
 
-# Add more power, and more time, for heavy Skaffold build
+# 为繁重的 Skaffold 构建提供更多算力与更长时间
 timeout: '3600s'
 options:
   machineType: 'N1_HIGHCPU_8'

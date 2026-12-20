@@ -48,7 +48,7 @@ engine = AlloyDBEngine.from_instance(
     password=PGPASSWORD
 )
 
-# Create a synchronous connection to our vectorstore
+# 创建到向量存储（vectorstore）的同步连接
 vectorstore = AlloyDBVectorStore.create_sync(
     engine=engine,
     table_name=ALLOYDB_TABLE_NAME,
@@ -68,7 +68,7 @@ def create_app():
         prompt = request.json['message']
         prompt = unquote(prompt)
 
-        # Step 1 – Get a room description from Gemini-vision-pro
+        # 第 1 步 —— 使用 Gemini 视觉模型生成房间描述
         llm_vision = ChatGoogleGenerativeAI(model="gemini-1.5-flash")
         message = HumanMessage(
             content=[
@@ -84,21 +84,21 @@ def create_app():
         print(response)
         description_response = response.content
 
-        # Step 2 – Similarity search with the description & user prompt
+        # 第 2 步 —— 结合房间描述与用户提示进行相似度检索
         vector_search_prompt = f""" This is the user's request: {prompt} Find the most relevant items for that prompt, while matching style of the room described here: {description_response} """
         print(vector_search_prompt)
 
         docs = vectorstore.similarity_search(vector_search_prompt)
         print(f"Vector search: {description_response}")
         print(f"Retrieved documents: {len(docs)}")
-        #Prepare relevant documents for inclusion in final prompt
+        # 整理相关文档，以便放入最终提示词
         relevant_docs = ""
         for doc in docs:
             doc_details = doc.to_json()
             print(f"Adding relevant document to prompt context: {doc_details}")
             relevant_docs += str(doc_details) + ", "
 
-        # Step 3 – Tie it all together by augmenting our call to Gemini-pro
+        # 第 3 步 —— 将以上内容整合，增强对 Gemini 的调用
         llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash")
         design_prompt = (
             f" You are an interior designer that works for Online Boutique. You are tasked with providing recommendations to a customer on what they should add to a given room from our catalog. This is the description of the room: \n"
@@ -115,6 +115,6 @@ def create_app():
     return app
 
 if __name__ == "__main__":
-    # Create an instance of flask server when called directly
+    # 直接运行本文件时，创建 Flask 服务器实例
     app = create_app()
     app.run(host='0.0.0.0', port=8080)

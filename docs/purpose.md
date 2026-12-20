@@ -1,15 +1,15 @@
-## Purpose
+## 项目宗旨
 
-Today, the primary purpose of Online Boutique is to demonstrate:
+如今，Online Boutique 的核心宗旨是演示以下内容：
 
-* [Google Kubernetes Engine (GKE)](https://cloud.google.com/kubernetes-engine)
+* [Google Kubernetes Engine（GKE）](https://cloud.google.com/kubernetes-engine)
 * [Anthos](https://cloud.google.com/anthos)
 * [Google Cloud Operations](https://cloud.google.com/products/operations)
-* tools and technologies commonly used alongside the above products
+* 与上述产品配套使用的常见工具和技术
 
-while being accessible and useful to all new Kubernetes users.
+同时，让所有 Kubernetes 新手都能轻松上手并从中受益。
 
-### Why does the purpose matter?
+### 为什么这一宗旨很重要？
 
-We filter and prioritize the work to be done in this repository based on the purpose defined above.
-If you wish to make changes to this repository that do not align with the above purpose, we encourage you to maintain your own fork of Online Boutique.
+我们会依据上述宗旨来筛选和排定本仓库中各项工作的优先级。
+如果你希望对本仓库做出不符合上述宗旨的修改，我们建议你维护自己的 Online Boutique 分支（fork）。

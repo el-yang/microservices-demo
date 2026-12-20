@@ -1,15 +1,15 @@
-This folder contains the Terraform for some of the infrastructure used by the CICD (continuous integration and continuous delivery/continuous deployment) of this repository.
+本目录包含本仓库 CI/CD（持续集成与持续交付/持续部署）所用部分基础设施的 Terraform 配置。
 
-## Update this Terraform
+## 更新这份 Terraform 配置
 
-To make changes to this Terraform, follow these steps:
+如需修改这份 Terraform 配置，请按以下步骤操作：
 
-1. Make sure you have access to the `online-boutique-ci` Google Cloud project.
-1. Move into this folder: `cd .github/terraform`
-1. Set the PROJECT_ID environment variable: `export PROJECT_ID=online-boutique-ci`
-1. Prepare Terraform and download the necessary Terraform dependencies (such as the "hashicorp/google" Terraform provider): `terraform init`
-1. Apply the Terraform: `terraform apply -var project_id=${PROJECT_ID}`
-    * Ideally, you would see `Apply complete! Resources: 0 added, 0 changed, 0 destroyed.` in the output.
-1. Make your desired changes to the Terraform code.
-1. Apply the Terraform: `terraform apply -var project_id=${PROJECT_ID}`
-    * This time, Terraform will prompt you confirm your changes before applying them.
+1. 确保你有权访问 `online-boutique-ci` Google Cloud 项目。
+1. 进入本目录：`cd .github/terraform`
+1. 设置 PROJECT_ID 环境变量：`export PROJECT_ID=online-boutique-ci`
+1. 初始化 Terraform 并下载必要的 Terraform 依赖（例如 "hashicorp/google" Terraform provider）：`terraform init`
+1. 应用 Terraform 配置：`terraform apply -var project_id=${PROJECT_ID}`
+    * 理想情况下，你会看到输出 `Apply complete! Resources: 0 added, 0 changed, 0 destroyed.`
+1. 对 Terraform 代码做出你想要的修改。
+1. 再次应用 Terraform 配置：`terraform apply -var project_id=${PROJECT_ID}`
+    * 这一次，Terraform 会在应用修改前提示你确认。

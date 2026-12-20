@@ -1,4 +1,4 @@
-# The fields inside this deploystack.yaml file are documented in https://github.com/GoogleCloudPlatform/deploystack.
+# 本 deploystack.yaml 文件中的字段说明见 https://github.com/GoogleCloudPlatform/deploystack。
 
 title: Microservices Demo (Online Boutique)
 name: microservices-demo

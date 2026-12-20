@@ -19,9 +19,8 @@ metadata:
 build:
   platforms: ["linux/amd64", "linux/arm64"]
   artifacts:
-  # image tags are relative; to specify an image repo (e.g. GCR), you
-  # must provide a "default repo" using one of the methods described
-  # here:
+  # 镜像标签是相对的；若要指定镜像仓库（例如 GCR），
+  # 必须通过以下文档中描述的任一方式提供 "default repo"：
   # https://skaffold.dev/docs/concepts/#image-repository-handling
   - image: emailservice
     context: src/emailservice
@@ -60,13 +59,12 @@ manifests:
     - kubernetes-manifests
 deploy:
   kubectl: {}
-# "gcb" profile allows building and pushing the images
-# on Google Container Builder without requiring docker
-# installed on the developer machine. However, note that
-# since GCB does not cache the builds, each build will
-# start from scratch and therefore take a long time.
+# "gcb" 配置档允许在 Google Container Builder 上构建并推送镜像，
+# 无需在开发者机器上安装 docker。但请注意：
+# 由于 GCB 不会缓存构建结果，每次构建都会
+# 从零开始，因此耗时较长。
 #
-# This is not used by default. To use it, run:
+# 默认不启用。如需使用，请运行：
 #     skaffold run -p gcb
 profiles:
 - name: gcb
@@ -75,10 +73,10 @@ profiles:
       diskSizeGb: 300
       machineType: N1_HIGHCPU_32
       timeout: 4000s
-# "debug" profile replaces the default Dockerfile in cartservice with Dockerfile.debug,
-# which enables debugging via skaffold.
+# "debug" 配置档会将 cartservice 的默认 Dockerfile 替换为 Dockerfile.debug，
+# 从而支持通过 skaffold 进行调试。
 #
-# This profile is used by default when running skaffold debug.
+# 运行 skaffold debug 时默认使用该配置档。
 - name: debug
   activation:
   - command: debug
@@ -86,8 +84,8 @@ profiles:
   - op: replace
     path: /build/artifacts/7/docker/dockerfile
     value: Dockerfile.debug
-# The "network-policies" profile is not used by default.
-# You can use it in isolation or in combination with other profiles:
+# "network-policies" 配置档默认不启用。
+# 你可以单独使用它，也可以与其他配置档组合使用：
 #     skaffold run -p network-policies, debug
 - name: network-policies
   patches:

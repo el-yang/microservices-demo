@@ -16,7 +16,7 @@
 
 # [START gke_currencyservice_genproto]
 
-# protos are loaded dynamically for node, simply copies over the proto.
+# Node 在运行时动态加载 proto，这里只需把 proto 文件复制过去。
 mkdir -p proto
 cp -r ../../protos/* ./proto
 

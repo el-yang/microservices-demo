@@ -17,7 +17,7 @@ metadata:
   name: frontend-gateway
 spec:
   selector:
-    istio: ingressgateway # use Istio default gateway implementation
+    istio: ingressgateway # 使用 Istio 默认网关实现
   servers:
   - port:
       number: 80

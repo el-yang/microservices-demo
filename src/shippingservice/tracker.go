@@ -19,7 +19,7 @@ import (
 	"math/rand"
 )
 
-// CreateTrackingId generates a tracking ID.
+// CreateTrackingId 生成一个物流单号。
 func CreateTrackingId(salt string) string {
 	return fmt.Sprintf("%c%c-%d%s-%d%s",
 		getRandomLetterCode(),
@@ -31,12 +31,12 @@ func CreateTrackingId(salt string) string {
 	)
 }
 
-// getRandomLetterCode generates a code point value for a capital letter.
+// getRandomLetterCode 生成一个大写字母的 Unicode 码点值。
 func getRandomLetterCode() uint32 {
 	return 65 + uint32(rand.Intn(26))
 }
 
-// getRandomNumber generates a string representation of a number with the requested number of digits.
+// getRandomNumber 生成指定数字位数的数字字符串。
 func getRandomNumber(digits int) string {
 	str := ""
 	for i := 0; i < digits; i++ {

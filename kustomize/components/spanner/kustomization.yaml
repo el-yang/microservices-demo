@@ -15,7 +15,7 @@
 apiVersion: kustomize.config.k8s.io/v1alpha1
 kind: Component
 patches:
-# cartservice - replace REDIS_ADDR by SPANNER_CONNECTION_STRING for the cartservice Deployment
+# cartservice —— 在 cartservice 的 Deployment 中把 REDIS_ADDR 替换为 SPANNER_CONNECTION_STRING
 - patch: |-
     apiVersion: apps/v1
     kind: Deployment
@@ -31,7 +31,7 @@ patches:
                 $patch: delete
               - name: SPANNER_CONNECTION_STRING
                 value: projects/SPANNER_PROJECT/instances/SPANNER_INSTANCE/databases/SPANNER_DATABASE
-# cartservice - add the GSA annotation for the cartservice KSA
+# cartservice —— 为 cartservice 的 KSA（Kubernetes 服务账号）添加 GSA 注解
 - patch: |-
     apiVersion: v1
     kind: ServiceAccount
@@ -39,14 +39,14 @@ patches:
       name: cartservice
       annotations:
         iam.gke.io/gcp-service-account: SPANNER_DB_USER_GSA_ID
-# redis - remove the redis-cart Deployment
+# redis —— 删除 redis-cart 的 Deployment
 - patch: |-
     apiVersion: apps/v1
     kind: Deployment
     metadata:
       name: redis-cart
     $patch: delete
-# redis - remove the redis-cart Service
+# redis —— 删除 redis-cart 的 Service
 - patch: |-
     apiVersion: v1
     kind: Service

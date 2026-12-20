@@ -1,16 +1,16 @@
-# Helm chart for Online Boutique
+# Online Boutique 的 Helm Chart
 
-If you'd like to deploy Online Boutique via its Helm chart, you could leverage the following instructions.
+如果你希望通过 Helm Chart 部署 Online Boutique，可以参考以下说明。
 
-**Warning:** Online Boutique's Helm chart is currently experimental. If you have feedback or run into issues, let us know inside [GitHub Issue #1319](https://github.com/GoogleCloudPlatform/microservices-demo/issues/1319) or by creating a [new GitHub Issue](https://github.com/GoogleCloudPlatform/microservices-demo/issues/new/choose).
+**警告：** Online Boutique 的 Helm Chart 目前仍处于实验阶段。如果你有反馈或遇到问题，请在 [GitHub Issue #1319](https://github.com/GoogleCloudPlatform/microservices-demo/issues/1319) 中告诉我们，或[新建一个 GitHub Issue](https://github.com/GoogleCloudPlatform/microservices-demo/issues/new/choose)。
 
-Deploy the default setup of Online Boutique:
+部署 Online Boutique 的默认配置：
 ```sh
 helm upgrade onlineboutique oci://us-docker.pkg.dev/online-boutique-ci/charts/onlineboutique \
     --install
 ```
 
-Deploy advanced scenario of Online Boutique:
+部署 Online Boutique 的高级场景：
 ```sh
 helm upgrade onlineboutique oci://us-docker.pkg.dev/online-boutique-ci/charts/onlineboutique \
     --install \
@@ -30,9 +30,9 @@ helm upgrade onlineboutique oci://us-docker.pkg.dev/online-boutique-ci/charts/on
     -n onlineboutique
 ```
 
-For the full list of configurations, see [values.yaml](./values.yaml).
+完整的配置项列表请参阅 [values.yaml](./values.yaml)。
 
-You could also find advanced scenarios with these blogs below:
-- [Online Boutique sample’s Helm chart, to simplify the setup of advanced and secured scenarios with Service Mesh and GitOps](https://medium.com/google-cloud/246119e46d53)
-- [gRPC health probes with Kubernetes 1.24+](https://medium.com/google-cloud/b5bd26253a4c)
-- [Use Google Cloud Spanner with the Online Boutique sample](https://medium.com/google-cloud/f7248e077339)
+你也可以在以下博客中找到高级场景的示例：
+- [Online Boutique 示例的 Helm Chart：借助服务网格与 GitOps 简化高级安全场景的搭建](https://medium.com/google-cloud/246119e46d53)
+- [Kubernetes 1.24+ 中的 gRPC 健康探针](https://medium.com/google-cloud/b5bd26253a4c)
+- [为 Online Boutique 示例使用 Google Cloud Spanner](https://medium.com/google-cloud/f7248e077339)

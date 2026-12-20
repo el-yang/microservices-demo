@@ -30,7 +30,7 @@ const logger = pino({
 class CreditCardError extends Error {
   constructor (message) {
     super(message);
-    this.code = 400; // Invalid argument error
+    this.code = 400; // 参数无效错误
   }
 }
 
@@ -69,11 +69,11 @@ module.exports = function charge (request) {
 
   if (!valid) { throw new InvalidCreditCard(); }
 
-  // Only VISA and mastercard is accepted, other card types (AMEX, dinersclub) will
-  // throw UnacceptedCreditCard error.
+  // 仅接受 VISA 与 Mastercard，其他卡种（AMEX、Diners Club 等）
+  // 会抛出 UnacceptedCreditCard 错误。
   if (!(cardType === 'visa' || cardType === 'mastercard')) { throw new UnacceptedCreditCard(cardType); }
 
-  // Also validate expiration is > today.
+  // 同时校验有效期晚于当前日期。
   const currentMonth = new Date().getMonth() + 1;
   const currentYear = new Date().getFullYear();
   const { credit_card_expiration_year: year, credit_card_expiration_month: month } = creditCard;

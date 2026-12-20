@@ -60,8 +60,8 @@ spec:
       {{- end }}
       {{- if eq .Values.opentelemetryCollector.projectId "PROJECT_ID" }}
       initContainers:
-      # Init container retrieves the current cloud project id from the metadata server
-      # and inserts it into the collector config template
+      # init 容器从元数据服务器获取当前云项目 ID，
+      # 并将其填入 collector 配置模板
       # https://cloud.google.com/compute/docs/storing-retrieving-metadata
       - name: otel-gateway-init
         securityContext:
@@ -86,8 +86,8 @@ spec:
           {{- toYaml .Values.opentelemetryCollector.initContainerResources | nindent 10 }}
       {{- end }}
       containers:
-      # This gateway container will receive traces and metrics from each microservice
-      # and forward it to GCP
+      # 该网关容器会接收来自各个微服务的 traces 与 metrics，
+      # 并将其转发到 GCP
       - name: otel-gateway
         securityContext:
           allowPrivilegeEscalation: false
@@ -103,14 +103,14 @@ spec:
         - name: collector-gateway-config
           mountPath: /conf
       volumes:
-      # Simple ConfigMap volume with template file
+      # 挂载模板文件的简单 ConfigMap 卷
       - name: collector-gateway-config-template
         configMap:
           items:
           - key: collector-gateway-config-template.yaml
             path: collector-gateway-config-template.yaml
           name: collector-gateway-config-template
-      # Create a volume to store the expanded template (with correct cloud project ID)
+      # 创建一个卷，用于存放展开后的模板（已填入正确的云项目 ID）
       - name: collector-gateway-config
         emptyDir: {}
 ---
@@ -134,7 +134,7 @@ kind: ConfigMap
 metadata:
   name: collector-gateway-config-template
   namespace: {{ .Release.Namespace }}
-# Open Telemetry Collector config
+# OpenTelemetry Collector 配置
 # https://opentelemetry.io/docs/collector/configuration/
 data:
   collector-gateway-config-template.yaml: |
@@ -149,13 +149,13 @@ data:
     service:
       pipelines:
         traces:
-          receivers: [otlp] # Receive otlp-formatted data from other collector instances
+          receivers: [otlp] # 接收来自其他 collector 实例的 OTLP 格式数据
           processors: []
-          exporters: [googlecloud] # Export traces directly to Google Cloud
+          exporters: [googlecloud] # 将 traces 直接导出到 Google Cloud
         metrics:
           receivers: [otlp]
           processors: []
-          exporters: [googlecloud] # Export metrics to Google Cloud
+          exporters: [googlecloud] # 将 metrics 导出到 Google Cloud
 {{- if .Values.networkPolicies.create }}
 ---
 apiVersion: networking.k8s.io/v1

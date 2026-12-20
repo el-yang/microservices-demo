@@ -1,8 +1,5 @@
 # ./kubernetes-manifests
 
-:warning: Kubernetes manifests provided in this directory are not directly
-deployable to a cluster. They are meant to be used with `skaffold` command to
-insert the correct `image:` tags.
+:warning: 本目录中提供的 Kubernetes 清单不能直接部署到集群。它们需要配合 `skaffold` 命令使用，由 skaffold 填入正确的 `image:` 标签。
 
-Use the manifests in [/release](/release) directory which are configured with
-pre-built public images.
+请使用 [/release](/release) 目录中的清单，那里已经配置好了预构建的公共镜像。

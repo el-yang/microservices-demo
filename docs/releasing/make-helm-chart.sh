@@ -14,7 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Packages and pushes Online Boutique's Helm chart in public Artifact Registry.
+# 打包 Online Boutique 的 Helm Chart 并推送到公共 Artifact Registry。
 
 set -euo pipefail
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"

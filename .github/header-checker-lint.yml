@@ -12,9 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# This file configures a GitHub Bot called "License Header Lint GCF": https://github.com/apps/license-header-lint-gcf
-# The bot runs a GitHub check called "header-check" (inside pull-requests) that warns us about invalid/missing license headers.
-# The schema for this configutation file is documented at https://github.com/googleapis/repo-automation-bots/tree/main/packages/header-checker-lint#header-checker-lint.
+# 本文件配置了一个名为 "License Header Lint GCF" 的 GitHub 机器人：https://github.com/apps/license-header-lint-gcf
+# 该机器人会运行名为 "header-check" 的 GitHub 检查（在拉取请求中），对无效或缺失的许可证头给出警告。
+# 本配置文件的字段结构（schema）文档见 https://github.com/googleapis/repo-automation-bots/tree/main/packages/header-checker-lint#header-checker-lint.
 
 allowedCopyrightHolders:
   - 'Google LLC'
@@ -22,12 +22,12 @@ allowedCopyrightHolders:
 allowedLicenses:
   - 'Apache-2.0'
 
-# If you want to ignore certain files/folders, use ignoreFiles.
+# 如果你想忽略某些文件/文件夹，请使用 ignoreFiles。
 # ignoreFiles:
 #  - '**/requirements.txt'
 
-# If you want to ignore checking the license year, use ignoreLicenseYear.
-# ignoreLicenseYear: true # Useful when migrating in code licensed at previous years.
+# 如果你想忽略对许可证年份的检查，请使用 ignoreLicenseYear。
+# ignoreLicenseYear: true # 适用于迁入往年已授权代码的场景。
 
 sourceFileExtensions:
   - 'cs'

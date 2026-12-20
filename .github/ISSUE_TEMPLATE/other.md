@@ -1,10 +1,10 @@
 ---
-name: Other
-about: Have a question or need clarification?
+name: 其他
+about: 有疑问或需要澄清？
 title: ''
 labels: ''
 assignees: ''
 
 ---
-### Write down your inquiry 
-<!-- Write your question/inquiry here and any addition context -->
+### 写下你的问题
+<!-- 在此写下你的问题/咨询以及任何补充背景信息 -->

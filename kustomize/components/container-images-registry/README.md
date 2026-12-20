@@ -1,22 +1,22 @@
-# Update the container registry of the Online Boutique apps
+# 更新 Online Boutique 应用的容器镜像仓库
 
-By default, Online Boutique's services' container images are pulled from a public container registry (`us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo`). One best practice is to have these container images in your own private container registry. The Kustomize variation in this folder can help with using your own private container registry.
+默认情况下，Online Boutique 各服务的容器镜像从公共镜像仓库（`us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo`）拉取。最佳实践之一是将这些容器镜像存放在你自己的私有镜像仓库中。本目录中的 Kustomize 变体可以帮助你使用私有镜像仓库。
 
-## Change the default container registry via Kustomize
+## 通过 Kustomize 修改默认容器镜像仓库
 
-To automate the deployment of Online Boutique integrated with your own container registry, you can leverage the following variation with [Kustomize](../..).
+要自动化部署集成了自有镜像仓库的 Online Boutique，可以使用下面的 [Kustomize](../..) 变体。
 
-From the `kustomize/` folder at the root level of this repository, execute this command:
+在本仓库根目录的 `kustomize/` 目录下，执行以下命令：
 
 ```bash
-REGISTRY=my-registry # Example: us-central1-docker.pkg.dev/my-project/my-directory
+REGISTRY=my-registry # 示例：us-central1-docker.pkg.dev/my-project/my-directory
 sed -i "s|CONTAINER_IMAGES_REGISTRY|${REGISTRY}|g" components/container-images-registry/kustomization.yaml
 kustomize edit add component components/container-images-registry
 ```
 
-_Note: this Kustomize component will update the container registry in the `image:` field in all `Deployments`._
+_注意：该 Kustomize 组件会替换所有 `Deployment` 的 `image:` 字段中的容器镜像仓库地址。_
 
-This will update the `kustomize/kustomization.yaml` file which could be similar to:
+这会更新 `kustomize/kustomization.yaml` 文件，更新后的内容类似：
 
 ```yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -27,5 +27,5 @@ components:
 - components/container-images-registry
 ```
 
-You can (optionally) locally render these manifests by running `kubectl kustomize .`.
-You can deploy them by running `kubectl apply -k .`.
+你可以（可选地）运行 `kubectl kustomize .` 在本地渲染这些清单，
+也可以通过运行 `kubectl apply -k .` 进行部署。

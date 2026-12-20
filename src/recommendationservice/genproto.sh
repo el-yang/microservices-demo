@@ -16,9 +16,9 @@
 
 # [START gke_recommendationservice_genproto]
 
-# script to compile python protos
+# 编译 Python proto 的脚本
 #
-# requires gRPC tools:
+# 需要 gRPC 工具：
 #   pip install -r requirements.txt
 
 python -m grpc_tools.protoc -I../../protos --python_out=. --grpc_python_out=. ../../protos/demo.proto

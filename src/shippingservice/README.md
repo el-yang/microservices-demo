@@ -1,22 +1,22 @@
-# Shipping Service
+# 配送服务（Shipping Service）
 
-The Shipping service provides price quote, tracking IDs, and the impression of order fulfillment & shipping processes.
+配送服务提供运费报价、物流跟踪号，以及订单履约和配送流程的模拟体验。
 
-## Local
+## 本地
 
-Run the following command to restore dependencies to `vendor/` directory:
+运行以下命令将依赖恢复到 `vendor/` 目录：
 
     dep ensure --vendor-only
 
-## Build
+## 构建
 
-From `src/shippingservice`, run:
+在 `src/shippingservice` 目录下运行：
 
 ```
 docker build ./
 ```
 
-## Test
+## 测试
 
 ```
 go test .

@@ -23,7 +23,7 @@ RUN apk update \
     && apk add --no-cache g++ linux-headers \
     && rm -rf /var/cache/apk/*
 
-# get packages
+# 获取依赖包
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
@@ -36,16 +36,16 @@ RUN apk update \
     && apk add --no-cache libstdc++ \
     && rm -rf /var/cache/apk/*
 
-# get packages
+# 获取依赖包
 WORKDIR /recommendationservice
 
-# Grab packages from builder
+# 从构建阶段复制依赖包
 COPY --from=builder /usr/local/lib/python3.15/ /usr/local/lib/python3.15/
 
-# Add the application
+# 添加应用代码
 COPY . .
 
-# set listen port
+# 设置监听端口
 ENV PORT="8080"
 EXPOSE 8080
 

@@ -131,7 +131,7 @@ func main() {
 
 	var srv *grpc.Server
 
-	// Propagate trace context always
+	// 始终传播链路追踪上下文
 	otel.SetTextMapPropagator(
 		propagation.NewCompositeTextMapPropagator(
 			propagation.TraceContext{}, propagation.Baggage{}))
@@ -148,7 +148,7 @@ func main() {
 }
 
 func initStats() {
-	//TODO(arbrown) Implement OpenTelemetry stats
+	// TODO(arbrown) 实现 OpenTelemetry 统计指标
 }
 
 func initTracing() {
@@ -178,13 +178,13 @@ func initTracing() {
 }
 
 func initProfiling(service, version string) {
-	// TODO(ahmetb) this method is duplicated in other microservices using Go
-	// since they are not sharing packages.
+	// TODO(ahmetb) 该函数在其他用 Go 编写的微服务中也有重复实现，
+	// 因为各服务之间并不共享包。
 	for i := 1; i <= 3; i++ {
 		if err := profiler.Start(profiler.Config{
 			Service:        service,
 			ServiceVersion: version,
-			// ProjectID must be set if not running on GCP.
+			// 若非运行在 GCP 上，则必须设置 ProjectID。
 			// ProjectID: "my-project",
 		}); err != nil {
 			log.Warnf("failed to start profiler: %+v", err)
@@ -261,9 +261,9 @@ func (cs *checkoutService) PlaceOrder(ctx context.Context, req *pb.PlaceOrderReq
 	}
 
 	if err := cs.emptyUserCart(ctx, req.UserId); err != nil {
-		// Retry once: a transient failure here would otherwise leave a stale,
-		// already-paid-for cart with no expiry (see #3578). The order itself is
-		// not failed on a second failure - only logged, same as the e-mail below.
+		// 重试一次：否则这里的瞬时失败会残留一个已支付却未设置过期时间的购物车
+		// （参见 #3578）。若第二次仍失败，订单本身不会被判定为失败——
+		// 仅记录日志，处理方式与下方的邮件发送相同。
 		if err := cs.emptyUserCart(ctx, req.UserId); err != nil {
 			log.Warnf("failed to empty cart for user %q after retry: %+v", req.UserId, err)
 		}

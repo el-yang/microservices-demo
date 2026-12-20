@@ -1,20 +1,20 @@
-# Manage a single shared session for the Online Boutique apps
+# 让 Online Boutique 应用共享单一会话
 
-By default, when you deploy this sample app, the Online Boutique's `frontend` generates a `shop_session-id` cookie per browser session.
-But you may want to share one unique `shop_session-id` cookie across all browser sessions.
-This is useful for multi-cluster environments.
+默认情况下，部署本示例应用时，Online Boutique 的 `frontend` 会为每个浏览器会话生成一个 `shop_session-id` Cookie。
+但你可能希望所有浏览器会话共享同一个 `shop_session-id` Cookie。
+这在使用多集群环境时很有用。
 
-## Deploy Online Boutique to generate a single shared session
+## 部署生成单一共享会话的 Online Boutique
 
-To automate the deployment of Online Boutique to manage a single shared session you can leverage the following variation with [Kustomize](../..).
+要自动化部署共享单一会话的 Online Boutique，可以使用下面的 [Kustomize](../..) 变体。
 
-From the `kustomize/` folder at the root level of this repository, execute this command:
+在本仓库根目录的 `kustomize/` 目录下，执行以下命令：
 
 ```bash
 kustomize edit add component components/single-shared-session
 ```
 
-This will update the `kustomize/kustomization.yaml` file which could be similar to:
+这会更新 `kustomize/kustomization.yaml` 文件，更新后的内容类似：
 
 ```yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -25,4 +25,4 @@ components:
 - components/single-shared-session
 ```
 
-You can locally render these manifests by running `kubectl kustomize .` as well as deploying them by running `kubectl apply -k .`.
+你可以运行 `kubectl kustomize .` 在本地渲染这些清单，也可以通过 `kubectl apply -k .` 进行部署。

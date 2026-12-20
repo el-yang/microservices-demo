@@ -84,7 +84,7 @@ func main() {
 
 	flag.Parse()
 
-	// set injected latency
+	// 设置注入的延迟
 	if s := os.Getenv("EXTRA_LATENCY"); s != "" {
 		v, err := time.ParseDuration(s)
 		if err != nil {
@@ -126,7 +126,7 @@ func run(port string) string {
 		log.Fatal(err)
 	}
 
-	// Propagate trace context
+	// 传播链路追踪上下文
 	otel.SetTextMapPropagator(
 		propagation.NewCompositeTextMapPropagator(
 			propagation.TraceContext{}, propagation.Baggage{}))
@@ -149,7 +149,7 @@ func run(port string) string {
 }
 
 func initStats() {
-	// TODO(drewbr) Implement OpenTelemetry stats
+	// TODO(drewbr) 实现 OpenTelemetry 统计指标
 }
 
 func initTracing() error {
@@ -181,7 +181,7 @@ func initProfiling(service, version string) {
 		if err := profiler.Start(profiler.Config{
 			Service:        service,
 			ServiceVersion: version,
-			// ProjectID must be set if not running on GCP.
+			// 若非运行在 GCP 上，则必须设置 ProjectID。
 			// ProjectID: "my-project",
 		}); err != nil {
 			log.Warnf("failed to start profiler: %+v", err)

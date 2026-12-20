@@ -19,18 +19,18 @@ import (
 	"math"
 )
 
-// Quote represents a currency value.
+// Quote 表示一个货币金额值。
 type Quote struct {
 	Dollars uint32
 	Cents   uint32
 }
 
-// String representation of the Quote.
+// 返回 Quote 的字符串表示。
 func (q Quote) String() string {
 	return fmt.Sprintf("$%d.%d", q.Dollars, q.Cents)
 }
 
-// CreateQuoteFromCount takes a number of items and returns a shipping quote.
+// CreateQuoteFromCount 根据商品件数返回对应的运费报价。
 func CreateQuoteFromCount(count int) Quote {
 	if count == 0 {
 		return CreateQuoteFromFloat(0)
@@ -38,7 +38,7 @@ func CreateQuoteFromCount(count int) Quote {
 	return CreateQuoteFromFloat(8.99)
 }
 
-// CreateQuoteFromFloat takes a price represented as a float and creates a Price struct.
+// CreateQuoteFromFloat 根据以浮点数表示的价格创建 Price 结构体（此处实际返回 Quote）。
 func CreateQuoteFromFloat(value float64) Quote {
 	units, fraction := math.Modf(value)
 	return Quote{

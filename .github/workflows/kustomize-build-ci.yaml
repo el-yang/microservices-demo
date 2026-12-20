@@ -33,7 +33,7 @@ jobs:
         run: |
           cd kustomize/
           kubectl kustomize .
-      # Build the different combinations of Kustomize components found in kustomize/tests.
+      # 构建 kustomize/tests 中列出的各种 Kustomize 组件组合。
       - name: kustomize build tests
         run: |
           cd kustomize/tests

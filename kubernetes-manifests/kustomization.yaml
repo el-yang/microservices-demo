@@ -21,7 +21,7 @@ resources:
  - currencyservice.yaml
  - emailservice.yaml
  - frontend.yaml
-# - loadgenerator.yaml # During development, the loadgenerator module inside skaffold.yaml will be used.
+# - loadgenerator.yaml # 开发期间会使用 skaffold.yaml 中的 loadgenerator 模块。
  - paymentservice.yaml
  - productcatalogservice.yaml
  - recommendationservice.yaml

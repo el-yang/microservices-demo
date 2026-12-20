@@ -1,13 +1,13 @@
-# Add a suffix to the image tag of the Online Boutique container images
+# 为 Online Boutique 容器镜像的标签添加后缀
 
-You may want to add a suffix to the Online Boutique container image tag to target a specific version.
-The Kustomize Component inside this folder can help.
+你可能希望为 Online Boutique 容器镜像标签添加后缀以指向某个特定版本。
+本目录中的 Kustomize 组件可以帮你实现这一点。
 
-## Add a suffix to the container image tag via Kustomize
+## 通过 Kustomize 为容器镜像标签添加后缀
 
-To automate the deployment of the Online Boutique apps with a suffix added to the container imag tag, you can leverage the following variation with [Kustomize](../..).
+要自动化部署在容器镜像标签后附加后缀的 Online Boutique，可以使用下面的 [Kustomize](../..) 变体。
 
-From the `kustomize/` folder at the root level of this repository, execute this command:
+在本仓库根目录的 `kustomize/` 目录下，执行以下命令：
 
 ```bash
 SUFFIX=-my-suffix
@@ -15,9 +15,9 @@ sed -i "s/CONTAINER_IMAGES_TAG_SUFFIX/$SUFFIX/g" components/container-images-tag
 kustomize edit add component components/container-images-tag-suffix
 ```
 
-_Note: this Kustomize component will add a suffix to the container image tag of the `image:` field in all `Deployments`._
+_注意：该 Kustomize 组件会在所有 `Deployment` 的 `image:` 字段中的容器镜像标签后添加后缀。_
 
-This will update the `kustomize/kustomization.yaml` file which could be similar to:
+这会更新 `kustomize/kustomization.yaml` 文件，更新后的内容类似：
 
 ```yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -28,18 +28,18 @@ components:
 - components/container-images-tag-suffix
 ```
 
-You can locally render these manifests by running `kubectl kustomize . | sed "s/$SUFFIX$SUFFIX/$SUFFIX/g"` as well as deploying them by running `kubectl kustomize . | sed "s/$SUFFIX$SUFFIX/$SUFFIX/g" | kubectl apply -f`.
+你可以运行 `kubectl kustomize . | sed "s/$SUFFIX$SUFFIX/$SUFFIX/g"` 在本地渲染这些清单，也可以通过 `kubectl kustomize . | sed "s/$SUFFIX$SUFFIX/$SUFFIX/g" | kubectl apply -f` 进行部署。
 
-_Note: for this variation, `kubectl apply -k .` alone won't work because there is a [known issue currently in Kustomize](https://github.com/kubernetes-sigs/kustomize/issues/4814) where the `tagSuffix` is duplicated. The `sed "s/$SUFFIX$SUFFIX/$SUFFIX/g"` commands above are a temporary workaround._
+_注意：对于这个变体，单独使用 `kubectl apply -k .` 是不行的，因为 Kustomize 目前存在一个[已知问题](https://github.com/kubernetes-sigs/kustomize/issues/4814)：`tagSuffix` 会被重复添加。上面的 `sed "s/$SUFFIX$SUFFIX/$SUFFIX/g"` 命令是临时规避方案。_
 
-## Combine with other Kustomize Components
+## 与其他 Kustomize 组件组合使用
 
-If you're combining this Kustomize Component with other variations, here are some considerations:
+如果要将此 Kustomize 组件与其他变体组合使用，请注意以下几点：
 
-- `components/container-images-tag-suffix` should be placed before `components/container-images-registry`
-- `components/container-images-tag-suffix` should be placed after `components/container-images-tag`
+- `components/container-images-tag-suffix` 应放在 `components/container-images-registry` 之前
+- `components/container-images-tag-suffix` 应放在 `components/container-images-tag` 之后
 
-So for example here is the order respected:
+例如，正确的顺序如下：
 
 ```yaml
 apiVersion: kustomize.config.k8s.io/v1beta1

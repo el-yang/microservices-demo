@@ -1,17 +1,17 @@
-# Integrate Online Boutique with Memorystore (Redis)
+# 将 Online Boutique 与 Memorystore（Redis）集成
 
-By default the `cartservice` app is serializing the data in an in-cluster Redis database. Using a database outside your GKE cluster could bring more resiliency and more security with a managed service like Google Cloud Memorystore (Redis).
+默认情况下，`cartservice` 应用将数据序列化保存在集群内的 Redis 数据库中。使用 GKE 集群之外的数据库（例如 Google Cloud Memorystore（Redis）这样的托管服务）可以带来更高的弹性和安全性。
 
-![Architecture diagram with Memorystore](/docs/img/memorystore.png)
+![使用 Memorystore 的架构图](/docs/img/memorystore.png)
 
-## Provision a Memorystore (Redis) instance
+## 预配 Memorystore（Redis）实例
 
-Important notes:
+重要说明：
 
-- You can connect to a Memorystore (Redis) instance from GKE clusters that are in the same region and use the same network as your instance.
-- You cannot connect to a Memorystore (Redis) instance from a GKE cluster without VPC-native/IP aliasing enabled.
+- 只有与实例位于同一区域、使用同一网络的 GKE 集群，才能连接到该 Memorystore（Redis）实例。
+- 未启用 VPC-native/IP 别名（IP aliasing）的 GKE 集群无法连接到 Memorystore（Redis）实例。
 
-To provision a Memorystore (Redis) instance you can follow the following instructions:
+可按以下说明预配 Memorystore（Redis）实例：
 
 ```bash
 ZONE="<your-GCP-zone>"
@@ -26,21 +26,21 @@ gcloud redis instances create redis-cart \
     --redis-version=redis_7_0
 ```
 
-_Note: You can also find in this repository the Terraform script to provision the Memorystore (Redis) instance alongside the GKE cluster, more information [here](/terraform)._
+_注意：本仓库中也提供了与 GKE 集群一同预配 Memorystore（Redis）实例的 Terraform 脚本，更多信息见[此处](/terraform)。_
 
-## Deploy Online Boutique connected to a Memorystore (Redis) instance
+## 部署连接到 Memorystore（Redis）实例的 Online Boutique
 
-To automate the deployment of Online Boutique integrated with Memorystore (Redis) you can leverage the following variation with [Kustomize](../..).
+要自动化部署集成了 Memorystore（Redis）的 Online Boutique，可以使用下面的 [Kustomize](../..) 变体。
 
-From the `kustomize/` folder at the root level of this repository, execute this command:
+在本仓库根目录的 `kustomize/` 目录下，执行以下命令：
 
 ```bash
 kustomize edit add component components/memorystore
 ```
 
-_Note: this Kustomize component will also remove the `redis-cart` `Deployment` and `Service` not used anymore._
+_注意：该 Kustomize 组件还会移除不再使用的 `redis-cart` `Deployment` 和 `Service`。_
 
-This will update the `kustomize/kustomization.yaml` file which could be similar to:
+这会更新 `kustomize/kustomization.yaml` 文件，更新后的内容类似：
 
 ```yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -51,7 +51,7 @@ components:
 - components/memorystore
 ```
 
-Update current Kustomize manifest to target this Memorystore (Redis) instance.
+更新当前的 Kustomize 清单，使其指向这个 Memorystore（Redis）实例。
 
 ```bash
 REDIS_IP=$(gcloud redis instances describe redis-cart --region=${REGION} --format='get(host)')
@@ -59,9 +59,9 @@ REDIS_PORT=$(gcloud redis instances describe redis-cart --region=${REGION} --for
 sed -i "s/REDIS_CONNECTION_STRING/${REDIS_IP}:${REDIS_PORT}/g" components/memorystore/kustomization.yaml
 ```
 
-You can locally render these manifests by running `kubectl kustomize .` as well as deploying them by running `kubectl apply -k .`.
+你可以运行 `kubectl kustomize .` 在本地渲染这些清单，也可以通过 `kubectl apply -k .` 进行部署。
 
-## Resources
+## 参考资源
 
-- [Connecting to a Redis instance from a Google Kubernetes Engine cluster](https://cloud.google.com/memorystore/docs/redis/connect-redis-instance-gke)
-- [Seamlessly encrypt traffic from any apps in your Mesh to Memorystore (Redis)](https://medium.com/google-cloud/64b71969318d)
+- [从 Google Kubernetes Engine 集群连接到 Redis 实例](https://cloud.google.com/memorystore/docs/redis/connect-redis-instance-gke)
+- [无缝加密服务网格中任意应用到 Memorystore（Redis）的流量](https://medium.com/google-cloud/64b71969318d)

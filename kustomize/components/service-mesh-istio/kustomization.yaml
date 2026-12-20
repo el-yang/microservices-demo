@@ -19,7 +19,7 @@ resources:
   - frontend-gateway.yaml
   - frontend.yaml
 patches:
-# frontend - delete frontend-external service (same as non-public-frontend component)
+# frontend —— 删除 frontend-external 服务（与 non-public-frontend 组件相同）
 - patch: |-
     apiVersion: v1
     kind: Service

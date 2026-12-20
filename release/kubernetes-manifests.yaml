@@ -540,8 +540,8 @@ spec:
             value: "adservice:9555"
           - name: SHOPPING_ASSISTANT_SERVICE_ADDR
             value: "shoppingassistantservice:80"
-          # # ENV_PLATFORM: One of: local, gcp, aws, azure, onprem, alibaba
-          # # When not set, defaults to "local" unless running in GKE, otherwies auto-sets to gcp
+          # # ENV_PLATFORM：可选值为 local、gcp、aws、azure、onprem、alibaba
+          # # 未设置时默认为 "local"；若运行在 GKE 上则自动设为 gcp
           # - name: ENV_PLATFORM
           #   value: "aws"
           - name: ENABLE_PROFILER
@@ -551,10 +551,10 @@ spec:
           # - name: ENABLE_ASSISTANT
           #   value: "true"
           # - name: FRONTEND_MESSAGE
-          #   value: "Replace this with a message you want to display on all pages."
-          # As part of an optional Google Cloud demo, you can run an optional microservice called the "packaging service".
+          #   value: "替换为你希望在所有页面展示的消息。"
+          # 作为可选的 Google Cloud 演示的一部分，你可以运行一个名为 "packaging service"（包装信息服务）的可选微服务。
           # - name: PACKAGING_SERVICE_URL
-          #   value: "" # This value would look like "http://123.123.123"
+          #   value: "" # 该值形如 "http://123.123.123"
           resources:
             requests:
               cpu: 100m

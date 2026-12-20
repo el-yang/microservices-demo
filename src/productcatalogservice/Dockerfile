@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Define a default value so it's not empty if the builder fails to provide it
+# 定义一个默认值，避免构建器未提供该值时变量为空
 ARG BUILDPLATFORM=linux/amd64
 
 FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS builder
@@ -20,12 +20,12 @@ ARG TARGETOS=linux
 ARG TARGETARCH=amd64
 
 WORKDIR /src
-# restore dependencies
+# 恢复依赖
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
 
-# Skaffold passes in debug-oriented compiler flags
+# Skaffold 会传入面向调试的编译参数
 ARG SKAFFOLD_GO_GCFLAGS
 RUN GOOS=${TARGETOS} GOARCH=${TARGETARCH} CGO_ENABLED=0 go build -ldflags="-s -w" -gcflags="${SKAFFOLD_GO_GCFLAGS}" -o /productcatalogservice .
 
@@ -35,9 +35,9 @@ WORKDIR /src
 COPY --from=builder /productcatalogservice ./server
 COPY products.json .
 
-# Definition of this variable is used by 'skaffold debug' to identify a golang binary.
-# Default behavior - a failure prints a stack trace for the current goroutine.
-# See https://golang.org/pkg/runtime/
+# 该变量的定义供 skaffold debug 识别 Go 二进制文件使用。
+# 默认行为：发生失败时打印当前 goroutine 的调用栈。
+# 参见 https://golang.org/pkg/runtime/
 ENV GOTRACEBACK=single
 
 EXPOSE 3550

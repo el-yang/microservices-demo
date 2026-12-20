@@ -1,61 +1,61 @@
-# Adding a new microservice
+# 新增一个微服务
 
-This document outlines the steps required to add a new microservice to the Online Boutique application.
+本文档概述了向 Online Boutique 应用新增一个微服务所需的步骤。
 
-## 1. Create a new directory
+## 1. 创建新目录
 
-Create a new directory for your microservice within the `src/` directory. The directory name should be the name of your microservice.
+在 `src/` 目录下为你的微服务创建一个新目录，目录名应当与你的微服务名称一致。
 
-## 2. Add source code
+## 2. 添加源代码
 
-Place your microservice's source code inside the newly created directory. The structure of this directory should follow the conventions of the existing microservices. For example, a Python-based service would include at minimum the following files:
+将微服务的源代码放入新建的目录中。该目录的结构应遵循现有微服务的约定。例如，一个基于 Python 的服务至少应包含以下文件：
 
-- `README.md`: The service's description and documentation.
-- `main.py`: The application's entry point.
-- `requirements.in`: A list of Python dependencies.
-- `Dockerfile`: To containerize the application.
+- `README.md`：服务的说明和文档。
+- `main.py`：应用的入口点。
+- `requirements.in`：Python 依赖列表。
+- `Dockerfile`：用于将应用容器化。
 
-Take a look at existing microservices for inspiration.
+可以参考现有微服务的写法来获取灵感。
 
-## 3. Create a Dockerfile
+## 3. 创建 Dockerfile
 
-Create a `Dockerfile` in your microservice's directory. This file will define the steps to build a container image for your service.
+在你的微服务目录中创建 `Dockerfile`。该文件用于定义构建服务容器镜像的步骤。
 
-Refer to this example and tweak based on your new service's needs: https://github.com/GoogleCloudPlatform/microservices-demo/blob/main/src/frontend/Dockerfile
+请参考这个示例，并根据新服务的实际需要进行调整：https://github.com/GoogleCloudPlatform/microservices-demo/blob/main/src/frontend/Dockerfile
 
-## 4. Create Kubernetes manifests
+## 4. 创建 Kubernetes 清单
 
-Create a new directory under `kustomize/components/` in the root of the repository for your microservice. Inside this directory, add the necessary Kubernetes YAML files for your new microservice. This typically includes:
+在仓库根目录的 `kustomize/components/` 下为你的微服务新建一个目录。在该目录中，为新微服务添加所需的 Kubernetes YAML 文件，通常包括：
 
-- A **Deployment** to manage your service's pods.
-- A **Service** to expose your microservice to other services within the cluster.
+- 一个 **Deployment**：用于管理服务的 Pod。
+- 一个 **Service**：用于将你的微服务暴露给集群内的其他服务。
 
-Ensure you follow the existing naming conventions and that the container image specified in the Deployment matches the one built by your `cloudbuild.yaml` and `skaffold.yaml` files.
+请确保遵循现有的命名约定，并且 Deployment 中指定的容器镜像与 `cloudbuild.yaml`、`skaffold.yaml` 中构建的镜像保持一致。
 
-Refer to this example and tweak based on your new service's needs: https://github.com/GoogleCloudPlatform/microservices-demo/tree/main/kustomize/components/shopping-assistant
+请参考这个示例，并根据新服务的实际需要进行调整：https://github.com/GoogleCloudPlatform/microservices-demo/tree/main/kustomize/components/shopping-assistant
 
-## 5. Update the root `kustomization.yaml` file
+## 5. 更新根目录的 `kustomization.yaml` 文件
 
-Add your newly created component to the root kustomization file so it gets picked up by the deployment cycle.
+将新建的组件添加到根 kustomization 文件中，使部署流程能够识别并纳入它。
 
-The file is available here: https://github.com/GoogleCloudPlatform/microservices-demo/blob/main/kustomize/kustomization.yaml
+文件位置：https://github.com/GoogleCloudPlatform/microservices-demo/blob/main/kustomize/kustomization.yaml
 
-## 6. Update the root `skaffold.yaml`
+## 6. 更新根目录的 `skaffold.yaml`
 
-Add your newly created service to the root skaffold file so the images build correctly.
+将新建的服务添加到根 skaffold 文件中，使镜像能够被正确构建。
 
-The file is available here: https://github.com/GoogleCloudPlatform/microservices-demo/blob/main/skaffold.yaml
+文件位置：https://github.com/GoogleCloudPlatform/microservices-demo/blob/main/skaffold.yaml
 
-## 7. Update the Helm chart
+## 7. 更新 Helm Chart
 
-Add your newly created service to the Helm chart templates and default values.
+将新建的服务添加到 Helm Chart 的模板和默认值中。
 
-The chart is available here: https://github.com/GoogleCloudPlatform/microservices-demo/tree/main/helm-chart
+Chart 位置：https://github.com/GoogleCloudPlatform/microservices-demo/tree/main/helm-chart
 
-## 8. Update the documentation
+## 8. 更新文档
 
-Finally, update the project's documentation to reflect the addition of your new microservice. This may include:
+最后，更新项目文档以反映新增的微服务。这可能包括：
 
-- Adding a section to the main `README.md` if the service introduces significant new functionality.
-- Updating the architecture diagrams in the `docs/img` directory.
-- Adding a new document in the `docs` directory if the service requires detailed explanation.
+- 如果该服务引入了重要的新功能，在根 `README.md` 中新增一节进行说明。
+- 更新 `docs/img` 目录下的架构图。
+- 如果该服务需要详细解释，在 `docs` 目录下新增一份文档。

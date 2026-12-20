@@ -38,8 +38,8 @@ else {
   });
 }
 
-// Register GRPC OTel Instrumentation for trace propagation
-// regardless of whether tracing is emitted.
+// 注册 gRPC 的 OpenTelemetry 插桩以传播链路追踪上下文，
+// 无论是否实际导出追踪数据。
 const { GrpcInstrumentation } = require('@opentelemetry/instrumentation-grpc');
 const { registerInstrumentations } = require('@opentelemetry/instrumentation');
 
@@ -140,7 +140,7 @@ function convert (call, callback) {
     _getCurrencyData((data) => {
       const request = call.request;
 
-      // Convert: from_currency --> EUR
+      // 换算：源货币 --> 欧元（EUR）
       const from = request.from;
       const euros = _carry({
         units: from.units / data[from.currency_code],
@@ -149,7 +149,7 @@ function convert (call, callback) {
 
       euros.nanos = Math.round(euros.nanos);
 
-      // Convert: EUR --> to_currency
+      // 换算：欧元（EUR） --> 目标货币
       const result = _carry({
         units: euros.units * data[request.to_code],
         nanos: euros.nanos * data[request.to_code]

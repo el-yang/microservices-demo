@@ -15,7 +15,7 @@
 apiVersion: kustomize.config.k8s.io/v1alpha1
 kind: Component
 patches:
-# cartservice - replace REDIS_ADDR to target new Memorystore (redis) instance
+# cartservice —— 替换 REDIS_ADDR，使其指向新建的 Memorystore（Redis）实例
 - patch: |-
     apiVersion: apps/v1
     kind: Deployment
@@ -29,14 +29,14 @@ patches:
               env:
               - name: REDIS_ADDR
                 value: "REDIS_CONNECTION_STRING"
-# redis - remove the redis-cart Deployment
+# redis —— 删除 redis-cart 的 Deployment
 - patch: |-
     apiVersion: apps/v1
     kind: Deployment
     metadata:
       name: redis-cart
     $patch: delete
-# redis - remove the redis-cart Service
+# redis —— 删除 redis-cart 的 Service
 - patch: |-
     apiVersion: v1
     kind: Service

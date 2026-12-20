@@ -22,8 +22,8 @@ namespace cartservice
 
         public IConfiguration Configuration { get; }
         
-        // This method gets called by the runtime. Use this method to add services to the container.
-        // For more information on how to configure your application, visit https://go.microsoft.com/fwlink/?LinkID=398940
+        // 运行时将调用此方法。请在此方法中向容器添加服务。
+        // 关于如何配置应用的更多信息，请访问 https://go.microsoft.com/fwlink/?LinkID=398940
         public void ConfigureServices(IServiceCollection services)
         {
             string redisAddress = Configuration["REDIS_ADDR"];
@@ -59,7 +59,7 @@ namespace cartservice
             services.AddGrpc();
         }
 
-        // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+        // 运行时将调用此方法。请在此方法中配置 HTTP 请求管道。
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
             if (env.IsDevelopment())
@@ -76,7 +76,7 @@ namespace cartservice
 
                 endpoints.MapGet("/", async context =>
                 {
-                    await context.Response.WriteAsync("Communication with gRPC endpoints must be made through a gRPC client. To learn how to create a client, visit: https://go.microsoft.com/fwlink/?linkid=2086909");
+                    await context.Response.WriteAsync("必须通过 gRPC 客户端才能与 gRPC 端点通信。如需了解如何创建客户端，请访问：https://go.microsoft.com/fwlink/?linkid=2086909");
                 });
             });
         }
